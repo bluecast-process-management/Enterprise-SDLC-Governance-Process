@@ -598,8 +598,10 @@
             background: white;
             border-radius: 1.5rem;
             padding: 2rem;
-            max-width: 480px;
-            width: 90%;
+            max-width: 640px;
+            width: 92%;
+            max-height: 90vh;
+            overflow-y: auto;
             box-shadow: 0 20px 40px rgba(0,0,0,0.3);
             animation: fadeIn 0.2s ease;
         }
@@ -622,6 +624,90 @@
             border: 1px solid var(--gray-200);
             border-radius: 0.5rem;
             font-size: 1rem;
+            box-sizing: border-box;
+        }
+        .popup-form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+        }
+        @media (max-width: 560px) {
+            .popup-form-row {
+                grid-template-columns: 1fr;
+            }
+        }
+        .popup-form-row label {
+            margin-top: 0;
+        }
+        .popup-mode-badge {
+            display: inline-block;
+            margin-top: 0.5rem;
+            padding: 0.25rem 0.75rem;
+            border-radius: 1rem;
+            font-size: 0.8rem;
+            font-weight: 600;
+            background: #e8f0f8;
+            color: var(--secondary);
+        }
+        .popup-preview {
+            margin-top: 1.2rem;
+            border: 1px solid var(--gray-200);
+            border-radius: 0.75rem;
+            background: var(--gray-50, #f8fafc);
+            overflow: hidden;
+        }
+        .popup-preview-header {
+            padding: 0.75rem 1rem;
+            background: white;
+            border-bottom: 1px solid var(--gray-200);
+            font-weight: 600;
+            font-size: 0.9rem;
+            color: var(--primary);
+        }
+        .popup-preview-body {
+            max-height: 220px;
+            overflow-y: auto;
+            padding: 0.75rem 1rem;
+        }
+        .popup-preview-empty {
+            color: var(--gray-700);
+            font-size: 0.9rem;
+            font-style: italic;
+            padding: 0.5rem 0;
+        }
+        .popup-preview-section {
+            color: var(--secondary);
+            font-weight: 600;
+            font-size: 0.8rem;
+            margin: 0.75rem 0 0.35rem;
+            border-left: 3px solid var(--accent, #d4a11e);
+            padding-left: 0.5rem;
+        }
+        .popup-preview-section:first-child {
+            margin-top: 0;
+        }
+        .popup-preview-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 0.5rem;
+            font-size: 0.85rem;
+            padding: 0.35rem 0;
+            border-bottom: 1px solid #e2e8f0;
+        }
+        .popup-preview-item:last-child {
+            border-bottom: none;
+        }
+        .popup-preview-item .mark {
+            flex-shrink: 0;
+            width: 1.1rem;
+            font-weight: 700;
+            color: var(--primary);
+        }
+        .popup-preview-item.unchecked {
+            opacity: 0.65;
+        }
+        .popup-preview-item .title {
+            flex: 1;
         }
         .popup-actions {
             display: flex;
@@ -701,12 +787,6 @@
         .global-save-bar button:hover {
             background: var(--primary);
         }
-        .global-save-bar .btn-pdf {
-            background: #c62828;
-        }
-        .global-save-bar .btn-pdf:hover {
-            background: #b71c1c;
-        }
         .checklist-count {
             margin-right: 1.5rem;
             font-size: 0.9rem;
@@ -728,12 +808,6 @@
             background: var(--secondary);
             color: white;
         }
-        .format-select {
-            padding: 0.4rem 0.8rem;
-            border-radius: 0.5rem;
-            border: 1px solid var(--gray-200);
-            font-size: 0.9rem;
-        }
     </style>
 </head>
 <body>
@@ -745,7 +819,6 @@
         <div class="save-options">
             <button id="globalSaveBtn" class="btn-primary">💾 Save Selected</button>
             <button id="globalSaveAllBtn" class="btn-outline">📋 Save All</button>
-            <button id="globalPdfBtn" class="btn-pdf">📄 PDF (Selected)</button>
         </div>
     </div>
 
@@ -860,7 +933,8 @@
         <ul><li>Understand the industry domain and make sense of the client requirements</li><li>Study existing systems and business workflows & identify operational pain points</li><li>Understand user hierarchy, regulatory/compliance needs, business KPIs</li><li>Review Industry Standards, competitor analysis and apply lateral thinking</li></ul>
         <h3>Outcome:</h3>
         <p>Updated BRD Document, incorporating clarifications from the client.</p>
-        <div class="phase-card" style="margin-top:1rem;">
+      <h3>Business & Domain</h3>
+	  <div class="phase-card" style="margin-top:1rem;">
             <div class="phase-content">
                 <div class="best-practices">
                     <div class="section-title">📚 Industry Best Practices</div>
@@ -910,7 +984,9 @@
         <ul><li>Scope, Functional requirements, Non-functional requirements, User flows, Validations, Business rules, Assumptions, Constraints, Integration details, Reporting requirements</li></ul>
         <h3>Outcome:</h3>
         <p>Approved SRS Document (Scope of Work), Draft UAT Test Cases, Traceability Matrix Version 1, Requirements Checklist.</p>
-        <div class="phase-card" style="margin-top:1rem;">
+      	 <h3>Requirement Engineering</h3>
+	  <div class="phase-card" style="margin-top:1rem;">
+
             <div class="phase-content">
                 <div class="best-practices">
                     <div class="section-title">📚 Industry Best Practices</div>
@@ -958,7 +1034,9 @@
         <ul><li>Service boundaries, API gateway, Auth mechanism, Event/Queue architecture, Caching strategy</li><li>Major components/services, Technology stack, Layer separation</li><li>NFRs: Performance, Scalability, Availability, Security, Disaster recovery</li></ul>
         <h3>Outcomes:</h3>
         <ul><li>Logical Architecture Diagram, Deployment Architecture Diagram</li></ul>
+		 <h3>High-Level Design (HLD)</h3>
         <div class="phase-card" style="margin-top:1rem;">
+		
             <div class="phase-content">
                 <div class="best-practices">
                     <div class="section-title">📚 Industry Best Practices</div>
@@ -1039,7 +1117,7 @@
 
         <h3>7.11 State Management Design</h3>
         <p><strong>Define:</strong> Data flow, State persistence, Cache handling, Synchronization</p>
-
+ <h3>Low-Level Design (LLD)</h3>
         <div class="phase-card" style="margin-top:1rem;">
             <div class="phase-content">
                 <div class="best-practices">
@@ -1083,7 +1161,8 @@
         <table class="rasci-table">
         <thead><tr><th>Responsible</th><th>Accountable</th><th>Supportive</th><th>Consulted</th><th>Informed</th></tr></thead>
         <tr><td class="rasci-R">Dev, UI team</td><td class="rasci-A">Tech Leads</td><td class="rasci-S">CTO</td><td class="rasci-C">Architect</td><td class="rasci-I">Client, QC</td></tr></table>
-        <div class="phase-card" style="margin-top:1rem;">
+       
+ <h3>Coding Phase</h3>	   <div class="phase-card" style="margin-top:1rem;">
             <div class="phase-content">
                 <div class="best-practices">
                     <div class="section-title">📚 Industry Best Practices</div>
@@ -1125,7 +1204,9 @@
         <table class="rasci-table">
         <thead><tr><th>Responsible</th><th>Accountable</th><th>Supportive</th><th>Consulted</th><th>Informed</th></tr></thead>
         <tr><td class="rasci-R">QA</td><td class="rasci-A">QA</td><td class="rasci-S">Dev team</td><td class="rasci-C">Architect, CTO</td><td class="rasci-I">Client</td><tr></table>
-        <div class="phase-card" style="margin-top:1rem;">
+        
+		<h3>Testing Phase</h3>
+		<div class="phase-card" style="margin-top:1rem;">
             <div class="phase-content">
                 <div class="best-practices">
                     <div class="section-title">📚 Industry Best Practices</div>
@@ -1167,7 +1248,9 @@
         <table class="rasci-table">
         <thead><tr><th>Responsible</th><th>Accountable</th><th>Supportive</th><th>Consulted</th><th>Informed</th></tr></thead>
         <tr><td class="rasci-R">QA</td><td class="rasci-A">DevOps</td><td class="rasci-S">Dev team</td><td class="rasci-C">Architect, CTO</td><td class="rasci-I">Client</td></tr></table>
-        <div class="phase-card" style="margin-top:1rem;">
+       
+  <h3>Performance Testing</h3>
+	   <div class="phase-card" style="margin-top:1rem;">
             <div class="phase-content">
                 <div class="best-practices">
                     <div class="section-title">📚 Industry Best Practices</div>
@@ -1209,7 +1292,8 @@
         <table class="rasci-table">
         <thead><tr><th>Responsible</th><th>Accountable</th><th>Supportive</th><th>Consulted</th><th>Informed</th></tr></thead>
         <tr><td class="rasci-R">QA</td><td class="rasci-A">DevOps</td><td class="rasci-S">Dev team</td><td class="rasci-C">Architect, CTO</td><td class="rasci-I">Client</td></td></table>
-        <div class="phase-card" style="margin-top:1rem;">
+      <h3>Security Testing</h3>   
+		<div class="phase-card" style="margin-top:1rem;">
             <div class="phase-content">
                 <div class="best-practices">
                     <div class="section-title">📚 Industry Best Practices</div>
@@ -1264,7 +1348,8 @@
         </ul>
         <table class="rasci-table"><thead><tr><th>Responsible</th><th>Accountable</th><th>Supportive</th><th>Consulted</th><th>Informed</th></tr></thead>
         <tr><td class="rasci-R">DevOps</td><td class="rasci-A">Tech leads</td><td class="rasci-S">Dev team</td><td class="rasci-C">QA, Architect, CTO</td><td class="rasci-I">Client</td></tr></table>
-        <div class="phase-card" style="margin-top:1rem;">
+        <h3>Deployment Phase</h3>
+		<div class="phase-card" style="margin-top:1rem;">
             <div class="phase-content">
                 <div class="best-practices">
                     <div class="section-title">📚 Industry Best Practices</div>
@@ -1305,7 +1390,8 @@
         <p><strong>Activities:</strong> Monitor logs, alerts, incidents; Support users; Fix hot issues</p>
         <table class="rasci-table"><thead><tr><th>Responsible</th><th>Accountable</th><th>Supportive</th><th>Consulted</th><th>Informed</th></tr></thead>
         <tr><td class="rasci-R">Dev team</td><td class="rasci-A">DevOps</td><td class="rasci-S">Tech leads</td><td class="rasci-C">QA, Architect</td><td class="rasci-I">Client, CTO</td></tr></table>
-        <div class="phase-card" style="margin-top:1rem;">
+        <h3>Hypercare / Post-Deployment Support</h3>
+	   <div class="phase-card" style="margin-top:1rem;">
             <div class="phase-content">
                 <div class="best-practices">
                     <div class="section-title">📚 Industry Best Practices</div>
@@ -1844,7 +1930,7 @@ spec:
         <h2>27. 🤖 AI Services Guidelines & Checklist</h2>
         <p><strong>Purpose:</strong> Ensure AI/ML services are developed, deployed, and governed with the same rigor as critical software.</p>
 
-        <h3>27.1 Model Training & Development</h3>
+          <h3>27.1 Model Training & Development</h3><h3>Model Training</h3>
         <div class="phase-card">
             <div class="phase-content">
                 <div class="best-practices">
@@ -1876,6 +1962,7 @@ spec:
         </div>
 
         <h3>27.2 Model Subscription & Use</h3>
+		 <h3>Model Subscription</h3>
         <div class="phase-card">
             <div class="phase-content">
                 <div class="best-practices">
@@ -1916,15 +2003,29 @@ spec:
 <!-- SAVE POPUP -->
 <div class="popup-overlay" id="savePopup">
     <div class="popup-card">
-        <h3>💾 Save Checklist Progress</h3>
-        <p style="color: var(--gray-700);">Enter a name for your checklist file.</p>
+        <h3 id="savePopupTitle">💾 Save Checklist Progress</h3>
+        <p style="color: var(--gray-700); margin-bottom: 0;">Enter your details and review the items before saving.</p>
+        <span class="popup-mode-badge" id="saveModeBadge">Selected items</span>
+
+        <div class="popup-form-row" style="margin-top: 1.2rem;">
+            <div>
+                <label for="userNameInput">Your name</label>
+                <input type="text" id="userNameInput" placeholder="Jane Doe" autocomplete="name">
+            </div>
+            <div>
+                <label for="projectNameInput">Project name</label>
+                <input type="text" id="projectNameInput" placeholder="Customer Portal v2" autocomplete="organization">
+            </div>
+        </div>
+
         <label for="filenameInput">File name</label>
         <input type="text" id="filenameInput" placeholder="my-checklist" value="sdlc-checklist-snapshot">
-        <label for="formatSelect">Format</label>
-        <select id="formatSelect">
-            <option value="txt">Text (.txt)</option>
-            <option value="pdf">PDF (.pdf)</option>
-        </select>
+
+        <div class="popup-preview">
+            <div class="popup-preview-header" id="previewHeader">Preview</div>
+            <div class="popup-preview-body" id="previewBody"></div>
+        </div>
+
         <div class="popup-actions">
             <button class="btn-secondary" id="cancelPopupBtn">Cancel</button>
             <button class="btn-primary" id="confirmSaveBtn">Save</button>
@@ -1932,7 +2033,6 @@ spec:
     </div>
 </div>
 
-<script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js" integrity="sha512-GsLlZN/3F2ErC5ifS5QtgpiJtWd43JWSuIgh7mbzZ8zBps+dvLusV+eNQATqgA/HdeKFVgA5v3S/cIrLF7QnIg==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
 <script>
     (function() {
         // Helper: get all checkboxes on page
@@ -1970,12 +2070,17 @@ spec:
             let currentSubtitle = 'General';
             // scan all checklist containers
             document.querySelectorAll('.checklist-category, .phase-card .checklist-section .section-title, .card h2, .card h3, .checklist-item, .checkbox-item').forEach(el => {
-                if (el.classList.contains('checklist-category')) {
+                
+				     if (el.classList.contains('master-checklist')) {
+                    items.push({ subtitle: 'Project Master checkList', title, desc, checked });
+                }
+				
+				if (el.classList.contains('checklist-category')) {
                     currentSubtitle = el.textContent.trim();
                 } else if (el.classList.contains('section-title') && el.closest('.phase-card')) {
                     const phaseTitle = el.closest('.phase-card').querySelector('.phase-title');
                     if (phaseTitle) currentSubtitle = phaseTitle.textContent.trim() + ' - ' + el.textContent.trim();
-                } else if (el.tagName === 'H2' && el.closest('.card') && !el.closest('.phase-card')) {
+                } else if (el.tagName === 'H4' && el.closest('.card') && !el.closest('.phase-card')) {
                     currentSubtitle = el.textContent.trim();
                 } else if (el.tagName === 'H3' && el.closest('.card') && !el.closest('.phase-card')) {
                     currentSubtitle = el.textContent.trim();
@@ -1994,237 +2099,255 @@ spec:
             return items;
         }
 
-        // Generate PDF from checklist items
-        function generatePdf(items, filename) {
-            // Build HTML content for PDF
-            let htmlContent = `
-                <html>
-                <head>
-                    <style>
-                        body { font-family: 'Segoe UI', Arial, sans-serif; padding: 40px; color: #1e293b; }
-                        h1 { color: #1e3a5f; border-bottom: 3px solid #d4a11e; padding-bottom: 10px; }
-                        .subtitle { color: #2c5f8a; font-weight: 600; margin-top: 20px; margin-bottom: 8px; font-size: 16px; border-left: 4px solid #d4a11e; padding-left: 12px; }
-                        .item { display: flex; align-items: flex-start; margin: 6px 0; padding: 4px 0; border-bottom: 1px solid #e2e8f0; }
-                        .checkbox { width: 20px; height: 20px; border: 2px solid #64748b; border-radius: 4px; display: inline-block; margin-right: 12px; flex-shrink: 0; }
-                        .checkbox.checked { background: #1e3a5f; border-color: #1e3a5f; position: relative; }
-                        .checkbox.checked::after { content: "✓"; color: white; font-size: 14px; display: flex; align-items: center; justify-content: center; height: 100%; }
-                        .item-title { font-weight: 500; font-size: 14px; }
-                        .item-desc { font-size: 12px; color: #64748b; margin-top: 2px; }
-                        .footer { margin-top: 40px; border-top: 1px solid #e2e8f0; padding-top: 20px; font-size: 12px; color: #94a3b8; text-align: center; }
-                        .header { margin-bottom: 30px; }
-                        .header p { color: #64748b; font-size: 14px; }
-    `;
-    // add checked style
-    htmlContent += `
-                        .item-checked { background: #f0fdf4; }
-                        .item-unchecked { background: transparent; }
-    </style>
-</head>
-<body>
-    <div class="header">
-        <h1>SDLC Checklist Report</h1>
-        <p>Generated: ${new Date().toLocaleString()}</p>
-        <p>File: ${filename}</p>
-        <p>Items: ${items.length} (${items.filter(i => i.checked).length} checked)</p>
-    </div>
-    `;
+        // Save only checked items as TXT
+        function saveCheckedOnlyTxt(filename, meta) {
+            const items = getChecklistItems().filter(item => item.checked);
+            if (items.length === 0) {
+                alert('No items checked. Please check at least one item before saving.');
+                return;
+            }
 
-    let currentSub = '';
-    items.forEach(item => {
-        if (item.subtitle !== currentSub) {
-            currentSub = item.subtitle;
-            htmlContent += `<div class="subtitle">${currentSub}</div>`;
+            let output = `SDLC CHECKLIST - SELECTED ITEMS (${items.length} checked)\n`;
+            output += `Generated: ${new Date().toLocaleString()}\n`;
+            if (meta.userName) output += `Prepared by: ${meta.userName}\n`;
+            if (meta.projectName) output += `Project: ${meta.projectName}\n`;
+            output += `${'='.repeat(60)}\n\n`;
+            let currentSub = '';
+            items.forEach((item, i) => {
+                if (item.subtitle !== currentSub) {
+                    currentSub = item.subtitle;
+                    output += `\n📌 ${currentSub}\n${'-'.repeat(40)}\n`;
+                }
+                output += `${i+1}. [x] ${item.title}\n`;
+                if (item.desc) output += `   ${item.desc}\n`;
+            });
+
+            const blob = new Blob([output], { type: 'text/plain;charset=utf-8' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `${filename}-selected.txt`;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
         }
-        const checkedClass = item.checked ? 'checked' : '';
-        const rowClass = item.checked ? 'item-checked' : 'item-unchecked';
-        htmlContent += `
-            <div class="item ${rowClass}">
-                <div class="checkbox ${checkedClass}"></div>
-                <div>
-                    <div class="item-title">${item.title}</div>
-                    ${item.desc ? `<div class="item-desc">${item.desc}</div>` : ''}
-                </div>
-            </div>
-        `;
-    });
 
-    htmlContent += `
-        <div class="footer">© Enterprise SDLC Governance Framework | All rights reserved</div>
-    </body>
-    </html>
-    `;
+        // Save all items as TXT (full snapshot)
+        function saveAllTxt(filename, meta) {
+            const items = getChecklistItems();
+            let output = `SDLC COMPLETE CHECKLIST SNAPSHOT\n`;
+            output += `Generated: ${new Date().toLocaleString()}\n`;
+            if (meta.userName) output += `Prepared by: ${meta.userName}\n`;
+            if (meta.projectName) output += `Project: ${meta.projectName}\n`;
+            output += `${'='.repeat(60)}\n\n`;
+            let currentSub = '';
+            items.forEach((item, i) => {
+                if (item.subtitle !== currentSub) {
+                    currentSub = item.subtitle;
+                    output += `\n📌 ${currentSub}\n${'-'.repeat(40)}\n`;
+                }
+                const mark = item.checked ? '[x]' : '[ ]';
+                output += `${i+1}. ${mark} ${item.title}\n`;
+                if (item.desc) output += `   ${item.desc}\n`;
+            });
 
-    // Use html2pdf to generate PDF
-    const opt = {
-        margin:        [0.5, 0.5, 0.5, 0.5],
-        filename:     `${filename}.pdf`,
-        image:        { type: 'jpeg', quality: 0.98 },
-        html2canvas:  { scale: 2, letterRendering: true },
-        jsPDF:        { unit: 'in', format: 'a4', orientation: 'portrait' }
-    };
-    const element = document.createElement('div');
-    element.innerHTML = htmlContent;
-    element.style.position = 'absolute';
-    element.style.left = '-9999px';
-    element.style.top = '0';
-    element.style.width = '800px';
-    document.body.appendChild(element);
-
-    html2pdf().set(opt).from(element).save().then(() => {
-        document.body.removeChild(element);
-    });
-}
-
-// Save only checked items as TXT
-function saveCheckedOnlyTxt(filename) {
-    const items = getChecklistItems().filter(item => item.checked);
-    if (items.length === 0) {
-        alert('No items checked. Please check at least one item before saving.');
-        return;
-    }
-
-    let output = `SDLC CHECKLIST - SELECTED ITEMS (${items.length} checked)\n`;
-    output += `Generated: ${new Date().toLocaleString()}\n`;
-    output += `${'='.repeat(60)}\n\n`;
-    let currentSub = '';
-    items.forEach((item, i) => {
-        if (item.subtitle !== currentSub) {
-            currentSub = item.subtitle;
-            output += `\n📌 ${currentSub}\n${'-'.repeat(40)}\n`;
+            const blob = new Blob([output], { type: 'text/plain;charset=utf-8' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `${filename}-full.txt`;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
         }
-        output += `${i+1}. [x] ${item.title}\n`;
-        if (item.desc) output += `   ${item.desc}\n`;
-    });
 
-    const blob = new Blob([output], { type: 'text/plain;charset=utf-8' });
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement('a');
-    a.href = url;
-    a.download = `${filename}-selected.txt`;
-    document.body.appendChild(a);
-    a.click();
-    document.body.removeChild(a);
-    URL.revokeObjectURL(url);
-}
-
-// Save all items as TXT (full snapshot)
-function saveAllTxt(filename) {
-    const items = getChecklistItems();
-    let output = `SDLC COMPLETE CHECKLIST SNAPSHOT\n`;
-    output += `Generated: ${new Date().toLocaleString()}\n`;
-    output += `${'='.repeat(60)}\n\n`;
-    let currentSub = '';
-    items.forEach((item, i) => {
-        if (item.subtitle !== currentSub) {
-            currentSub = item.subtitle;
-            output += `\n📌 ${currentSub}\n${'-'.repeat(40)}\n`;
+        function sanitizeFilename(name) {
+            let baseName = name.trim().replace(/[^a-zA-Z0-9_\-]/g, '_');
+            if (baseName.length === 0) baseName = 'sdlc-checklist';
+            return baseName;
         }
-        const mark = item.checked ? '[x]' : '[ ]';
-        output += `${i+1}. ${mark} ${item.title}\n`;
-        if (item.desc) output += `   ${item.desc}\n`;
-    });
 
-    const blob = new Blob([output], { type: 'text/plain;charset=utf-8' });
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement('a');
-    a.href = url;
-    a.download = `${filename}-full.txt`;
-    document.body.appendChild(a);
-    a.click();
-    document.body.removeChild(a);
-    URL.revokeObjectURL(url);
-}
+        function updatePreview() {
+            const previewHeader = document.getElementById('previewHeader');
+            const previewBody = document.getElementById('previewBody');
+            const allItems = getChecklistItems();
+            const items = saveMode === 'selected'
+                ? allItems.filter(item => item.checked)
+                : allItems;
 
-// ---- initialize ----
-loadAllStates();
-updateCounter();
+            if (saveMode === 'selected') {
+                previewHeader.textContent = items.length === 0
+                    ? 'Preview — no items selected'
+                    : `Preview — ${items.length} selected item${items.length === 1 ? '' : 's'}`;
+            } else {
+                const checkedCount = allItems.filter(item => item.checked).length;
+                previewHeader.textContent = `Preview — full checklist (${checkedCount} of ${allItems.length} checked)`;
+            }
 
-// popup elements
-const popup = document.getElementById('savePopup');
-const filenameInput = document.getElementById('filenameInput');
-const formatSelect = document.getElementById('formatSelect');
-const cancelBtn = document.getElementById('cancelPopupBtn');
-const confirmBtn = document.getElementById('confirmSaveBtn');
-const globalSaveBtn = document.getElementById('globalSaveBtn');
-const globalSaveAllBtn = document.getElementById('globalSaveAllBtn');
-const globalPdfBtn = document.getElementById('globalPdfBtn');
+            if (items.length === 0) {
+                previewBody.innerHTML = '<div class="popup-preview-empty">Check at least one checklist item to include in this save.</div>';
+                return;
+            }
 
-let saveMode = 'selected'; // 'selected', 'all', 'pdf'
-
-function openPopup(mode) {
-    saveMode = mode;
-    const now = new Date();
-    const dateStr = now.toISOString().slice(0,10);
-    filenameInput.value = `sdlc-checklist-${dateStr}`;
-    if (mode === 'pdf') {
-        formatSelect.value = 'pdf';
-    } else {
-        formatSelect.value = 'txt';
-    }
-    popup.classList.add('active');
-    filenameInput.focus();
-}
-
-globalSaveBtn.addEventListener('click', function(e) {
-    e.preventDefault();
-    openPopup('selected');
-});
-
-globalSaveAllBtn.addEventListener('click', function(e) {
-    e.preventDefault();
-    openPopup('all');
-});
-
-globalPdfBtn.addEventListener('click', function(e) {
-    e.preventDefault();
-    openPopup('pdf');
-});
-
-function closePopup() {
-    popup.classList.remove('active');
-}
-cancelBtn.addEventListener('click', closePopup);
-popup.addEventListener('click', function(e) {
-    if (e.target === popup) closePopup();
-});
-
-confirmBtn.addEventListener('click', function() {
-    let baseName = filenameInput.value.trim();
-    if (!baseName) baseName = 'sdlc-checklist';
-    baseName = baseName.replace(/[^a-zA-Z0-9_\-]/g, '_');
-    if (baseName.length === 0) baseName = 'sdlc-checklist';
-    const format = formatSelect.value;
-
-    if (format === 'pdf') {
-        const items = getChecklistItems().filter(item => item.checked);
-        if (items.length === 0) {
-            alert('No items checked. Please check at least one item before generating PDF.');
-            closePopup();
-            return;
+            let html = '';
+            let currentSub = '';
+            items.forEach(item => {
+                if (item.subtitle !== currentSub) {
+                    currentSub = item.subtitle;
+                    html += `<div class="popup-preview-section">${escapeHtml(currentSub)}</div>`;
+                }
+                const mark = item.checked ? '✓' : '○';
+                const uncheckedClass = saveMode === 'all' && !item.checked ? ' unchecked' : '';
+                html += `<div class="popup-preview-item${uncheckedClass}"><span class="mark">${mark}</span><span class="title">${escapeHtml(item.title)}</span></div>`;
+            });
+            previewBody.innerHTML = html;
         }
-        generatePdf(items, baseName);
-    } else {
-        if (saveMode === 'selected') {
-            saveCheckedOnlyTxt(baseName);
-        } else {
-            saveAllTxt(baseName);
+
+        function escapeHtml(text) {
+            const div = document.createElement('div');
+            div.textContent = text;
+            return div.innerHTML;
         }
-    }
-    closePopup();
-});
 
-filenameInput.addEventListener('keydown', function(e) {
-    if (e.key === 'Enter') {
-        confirmBtn.click();
-    }
-});
+        function suggestFilename() {
+            const project = projectNameInput.value.trim();
+            const dateStr = new Date().toISOString().slice(0, 10);
+            if (project) {
+                return sanitizeFilename(`${project}-${dateStr}`);
+            }
+            return `sdlc-checklist-${dateStr}`;
+        }
 
-// Update counter on any checkbox change
-document.addEventListener('change', function(e) {
-    if (e.target && e.target.type === 'checkbox') {
+        // ---- initialize ----
+        loadAllStates();
         updateCounter();
-    }
-});
+
+        // popup elements
+        const popup = document.getElementById('savePopup');
+        const filenameInput = document.getElementById('filenameInput');
+        const userNameInput = document.getElementById('userNameInput');
+        const projectNameInput = document.getElementById('projectNameInput');
+        const saveModeBadge = document.getElementById('saveModeBadge');
+        const cancelBtn = document.getElementById('cancelPopupBtn');
+        const confirmBtn = document.getElementById('confirmSaveBtn');
+        const globalSaveBtn = document.getElementById('globalSaveBtn');
+        const globalSaveAllBtn = document.getElementById('globalSaveAllBtn');
+
+        const savedUserName = localStorage.getItem('sdlc_user_name');
+        const savedProjectName = localStorage.getItem('sdlc_project_name');
+        if (savedUserName) userNameInput.value = savedUserName;
+        if (savedProjectName) projectNameInput.value = savedProjectName;
+
+        let saveMode = 'selected'; // 'selected' or 'all'
+
+        function openPopup(mode) {
+            saveMode = mode;
+            saveModeBadge.textContent = mode === 'selected' ? 'Saving selected items' : 'Saving full checklist';
+            filenameInput.dataset.userEdited = '';
+            filenameInput.value = suggestFilename();
+            updatePreview();
+            popup.classList.add('active');
+            if (!userNameInput.value.trim()) {
+                userNameInput.focus();
+            } else if (!projectNameInput.value.trim()) {
+                projectNameInput.focus();
+            } else {
+                filenameInput.focus();
+            }
+        }
+
+        globalSaveBtn.addEventListener('click', function(e) {
+            e.preventDefault();
+            openPopup('selected');
+        });
+
+        globalSaveAllBtn.addEventListener('click', function(e) {
+            e.preventDefault();
+            openPopup('all');
+        });
+
+        function closePopup() {
+            popup.classList.remove('active');
+        }
+        cancelBtn.addEventListener('click', closePopup);
+        popup.addEventListener('click', function(e) {
+            if (e.target === popup) closePopup();
+        });
+
+        projectNameInput.addEventListener('input', function() {
+            if (!filenameInput.dataset.userEdited) {
+                filenameInput.value = suggestFilename();
+            }
+        });
+
+        filenameInput.addEventListener('input', function() {
+            filenameInput.dataset.userEdited = 'true';
+        });
+
+        confirmBtn.addEventListener('click', function() {
+            const userName = userNameInput.value.trim();
+            const projectName = projectNameInput.value.trim();
+
+            if (!userName) {
+                alert('Please enter your name.');
+                userNameInput.focus();
+                return;
+            }
+            if (!projectName) {
+                alert('Please enter the project name.');
+                projectNameInput.focus();
+                return;
+            }
+
+            if (saveMode === 'selected' && getChecklistItems().filter(item => item.checked).length === 0) {
+                alert('No items checked. Please check at least one item before saving.');
+                return;
+            }
+
+            localStorage.setItem('sdlc_user_name', userName);
+            localStorage.setItem('sdlc_project_name', projectName);
+
+            const baseName = sanitizeFilename(filenameInput.value);
+            const meta = { userName, projectName };
+
+            if (saveMode === 'selected') {
+                saveCheckedOnlyTxt(baseName, meta);
+            } else {
+                saveAllTxt(baseName, meta);
+            }
+            filenameInput.dataset.userEdited = '';
+            closePopup();
+        });
+
+        filenameInput.addEventListener('keydown', function(e) {
+            if (e.key === 'Enter') {
+                confirmBtn.click();
+            }
+        });
+
+        userNameInput.addEventListener('keydown', function(e) {
+            if (e.key === 'Enter') {
+                confirmBtn.click();
+            }
+        });
+
+        projectNameInput.addEventListener('keydown', function(e) {
+            if (e.key === 'Enter') {
+                confirmBtn.click();
+            }
+        });
+
+        // Update counter on any checkbox change
+        document.addEventListener('change', function(e) {
+            if (e.target && e.target.type === 'checkbox') {
+                updateCounter();
+                if (popup.classList.contains('active')) {
+                    updatePreview();
+                }
+            }
+        });
 
 })();
 </script>
