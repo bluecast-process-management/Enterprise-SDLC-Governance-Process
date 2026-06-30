@@ -251,18 +251,19 @@
         }
 
         .checklist-category {
-            background: var(--primary);
-            color: white;
-            padding: 0.5rem 1rem;
-            border-radius: 0.5rem;
-            margin: 1rem 0 0.5rem 0;
-            font-weight: 600;
-        }
+    background: #E8F2FF;
+    color: #1E3A5F;
+    padding: 0.9rem 1.25rem;
+    border-radius: 0 0 0 0;
+    margin: 0;
+    font-weight: 600;
+    border-bottom: 1px solid #D6E8FF;
+}
 
         .checklist-item {
             display: flex;
             align-items: flex-start;
-            padding: 0.5rem 0;
+            padding: 1.5rem ;
             border-bottom: 1px solid var(--gray-200);
         }
 
@@ -544,21 +545,23 @@
         }
 
         .checklist-list li::before {
-            content: "☐";
-            position: absolute;
-            left: 0;
-            color: #eab308;
-            font-weight: bold;
+        content: "☐";
+        position: absolute;
+        left: 0;
+        color: #eab308;
+        font-weight: bold;
         }
 
         .checklist-list input {
             margin-right: 0.5rem;
+            padding-left: 1rem; 
         }
 
         .checkbox-item {
             display: flex;
             align-items: flex-start;
             gap: 0.5rem;
+            padding-left: 1rem; 
         }
 
         .checkbox-item input {
@@ -808,6 +811,74 @@
             background: var(--secondary);
             color: white;
         }
+        /* Collapse Container */
+
+.testing-collapse{
+    margin-bottom:0;
+}
+
+/* Remove default arrow */
+
+.testing-collapse summary{
+    list-style:none;
+    cursor:pointer;
+}
+
+.testing-collapse summary::-webkit-details-marker{
+    display:none;
+}
+
+/* Header */
+
+.testing-collapse .checklist-category{
+    display:flex;
+    align-items:center;
+    gap:10px;
+
+    background:#E8F2FF;
+    color:#1E3A5F;
+    padding:1rem 1.25rem;
+   
+    font-weight:600;
+    margin:0;
+
+}
+
+/* Arrow */
+
+.testing-collapse summary{
+    list-style:none;
+    cursor:pointer;
+    display:flex;
+    align-items:center;
+    gap:10px;
+}
+
+.testing-collapse summary::-webkit-details-marker{
+    display:none;
+}
+
+.testing-collapse summary::before{
+    content:"▼";
+    font-size:14px;
+    transition:transform .25s ease;
+}
+
+.testing-collapse:not([open]) summary::before{
+    content:"▶";
+}
+
+/* Smooth animation */
+
+.testing-collapse[open] .collapse-arrow::after{
+    transform:rotate(0deg);
+}
+
+/* Remove top border of first item */
+
+.testing-collapse .checklist-item:first-of-type{
+    margin-top:10px;
+}
     </style>
 </head>
 <body>
@@ -1034,6 +1105,52 @@
         <ul><li>Service boundaries, API gateway, Auth mechanism, Event/Queue architecture, Caching strategy</li><li>Major components/services, Technology stack, Layer separation</li><li>NFRs: Performance, Scalability, Availability, Security, Disaster recovery</li></ul>
         <h3>Outcomes:</h3>
         <ul><li>Logical Architecture Diagram, Deployment Architecture Diagram</li></ul>
+        <!-- Twelve-Factor App -->
+         <div class="phase-card" style="margin-top:1rem;">
+    <details class="testing-collapse">
+ 
+        <summary class="checklist-category">
+            🏗️ Twelve-Factor App
+        </summary>
+ 
+        <!-- Factor 1: Codebase -->
+        <div class="checklist-item"><div class="checklist-checkbox"><input type="checkbox" data-category="twelvefactor"></div><div class="checklist-content"><div class="checklist-title">Codebase — One codebase tracked in version control, many deploys</div><div class="checklist-desc">The application maps strictly to 1 Git/VCS repository. Shared code across apps is separated into standalone library packages instead of being copy-pasted.</div></div></div>
+ 
+        <!-- Factor 2: Dependencies -->
+        <div class="checklist-item"><div class="checklist-checkbox"><input type="checkbox" data-category="twelvefactor"></div><div class="checklist-content"><div class="checklist-title">Dependencies — Explicitly declare and isolate dependencies</div><div class="checklist-desc">All external libraries are declared in a tracking file (e.g., package.json, requirements.txt). Exact versions are pinned to avoid breaking changes during automated builds.</div></div></div>
+ 
+        <!-- Factor 3: Config -->
+        <div class="checklist-item"><div class="checklist-checkbox"><input type="checkbox" data-category="twelvefactor"></div><div class="checklist-content"><div class="checklist-title">Config — Store config in the environment</div><div class="checklist-desc">Zero secrets, API keys, or database credentials exist in the source code. The codebase can be made open-source instantly without exposing security credentials.</div></div></div>
+ 
+        <!-- Factor 4: Backing Services -->
+        <div class="checklist-item"><div class="checklist-checkbox"><input type="checkbox" data-category="twelvefactor"></div><div class="checklist-content"><div class="checklist-title">Backing services — Treat backing services as attached resources</div><div class="checklist-desc">All databases, queues, and caches are attached loosely using connection URIs. Swapping a backing service requires zero modifications to the application code.</div></div></div>
+ 
+        <!-- Factor 5: Build, Release, Run -->
+        <div class="checklist-item"><div class="checklist-checkbox"><input type="checkbox" data-category="twelvefactor"></div><div class="checklist-content"><div class="checklist-title">Build, release, run — Strictly separate build and run stages</div><div class="checklist-desc">Build, release, and run steps operate as independent, non-overlapping phases. Every release is immutable and has a unique version identifier for easy rollbacks.</div></div></div>
+ 
+        <!-- Factor 6: Processes -->
+        <div class="checklist-item"><div class="checklist-checkbox"><input type="checkbox" data-category="twelvefactor"></div><div class="checklist-content"><div class="checklist-title">Processes — Execute the application as one or more stateless processes</div><div class="checklist-desc">App processes maintain zero state in local memory or local storage. User sessions are kept in a shared cache (e.g., Redis) instead of server memory — no sticky sessions.</div></div></div>
+ 
+        <!-- Factor 7: Port Binding -->
+        <div class="checklist-item"><div class="checklist-checkbox"><input type="checkbox" data-category="twelvefactor"></div><div class="checklist-content"><div class="checklist-title">Port binding — Export services via port binding</div><div class="checklist-desc">The app relies on a built-in server engine and does not require an external web container. The network port is dynamically allocated via an environment variable.</div></div></div>
+ 
+        <!-- Factor 8: Concurrency -->
+        <div class="checklist-item"><div class="checklist-checkbox"><input type="checkbox" data-category="twelvefactor"></div><div class="checklist-content"><div class="checklist-title">Concurrency — Scale out via the process model</div><div class="checklist-desc">The application scales out horizontally by replicating isolated processes. Web handling and background task handling are separated into different process types.</div></div></div>
+ 
+        <!-- Factor 9: Disposability -->
+        <div class="checklist-item"><div class="checklist-checkbox"><input type="checkbox" data-category="twelvefactor"></div><div class="checklist-content"><div class="checklist-title">Disposability — Maximize robustness with fast startup and graceful shutdown</div><div class="checklist-desc">Processes start quickly (within seconds) to handle sudden traffic spikes. Processes listen to termination signals and shut down cleanly without corrupting data.</div></div></div>
+ 
+        <!-- Factor 10: Dev/Prod Parity -->
+        <div class="checklist-item"><div class="checklist-checkbox"><input type="checkbox" data-category="twelvefactor"></div><div class="checklist-content"><div class="checklist-title">Dev/prod parity — Keep development, staging, and production as similar as possible</div><div class="checklist-desc">The exact same types and versions of backing services are used across all environments. Code goes live quickly to ensure minimal gap between written code and active production.</div></div></div>
+ 
+        <!-- Factor 11: Logs -->
+        <div class="checklist-item"><div class="checklist-checkbox"><input type="checkbox" data-category="twelvefactor"></div><div class="checklist-content"><div class="checklist-title">Logs — Treat logs as event streams</div><div class="checklist-desc">The app writes raw logs to standard output (stdout) instead of physical server log files. Log routing, storage, and search are offloaded entirely to external infrastructure tools.</div></div></div>
+ 
+        <!-- Factor 12: Admin Processes -->
+        <div class="checklist-item"><div class="checklist-checkbox"><input type="checkbox" data-category="twelvefactor"></div><div class="checklist-content"><div class="checklist-title">Admin processes — Run admin/management tasks as one-off processes</div><div class="checklist-desc">Administrative and migration scripts are bundled directly inside the main codebase. Admin commands execute against the same immutable release build and environment variables.</div></div></div>
+ 
+    </details>
+</div>
 		 <h3>High-Level Design (HLD)</h3>
         <div class="phase-card" style="margin-top:1rem;">
 		
@@ -1161,9 +1278,247 @@
         <table class="rasci-table">
         <thead><tr><th>Responsible</th><th>Accountable</th><th>Supportive</th><th>Consulted</th><th>Informed</th></tr></thead>
         <tr><td class="rasci-R">Dev, UI team</td><td class="rasci-A">Tech Leads</td><td class="rasci-S">CTO</td><td class="rasci-C">Architect</td><td class="rasci-I">Client, QC</td></tr></table>
-       
- <h3>Coding Phase</h3>	   <div class="phase-card" style="margin-top:1rem;">
+  <!-- pre developement planning  -->
+        <div class="phase-card" style="margin-top:1rem; padding-bottom:0; ">
+
+    <details class="testing-collapse" >
+
+        <summary class="checklist-category">
+            📋  Pre-Development & Planning
+        </summary>
+
+        <div class="checklist-item"><div class="checklist-checkbox"><input type="checkbox" data-category="predev"></div><div class="checklist-content"><div class="checklist-title">All requirements clarified and signed off in writing before coding began</div><div class="checklist-desc">Every field, rule, and workflow confirmed with client. Written/email sign-off obtained.</div></div></div>
+
+        <div class="checklist-item"><div class="checklist-checkbox"><input type="checkbox" data-category="predev"></div><div class="checklist-content"><div class="checklist-title">Team studied and understood client's business domain before development</div><div class="checklist-desc">Domain knowledge acquired, business terms understood, workflows analyzed.</div></div></div>
+
+        <div class="checklist-item"><div class="checklist-checkbox"><input type="checkbox" data-category="predev"></div><div class="checklist-content"><div class="checklist-title">DB design finalized and approved before development</div><div class="checklist-desc">ER diagrams, relationships, constraints reviewed. Schema approved by architect.</div></div></div>
+
+        <div class="checklist-item"><div class="checklist-checkbox"><input type="checkbox" data-category="predev"></div><div class="checklist-content"><div class="checklist-title">API Spec created and agreed upon by FE, BE, and Mobile teams</div><div class="checklist-desc">All endpoints, request/response schemas, data types documented and approved.</div></div></div>
+
+        <div class="checklist-item"><div class="checklist-checkbox"><input type="checkbox" data-category="predev"></div><div class="checklist-content"><div class="checklist-title">Task dependencies mapped and assigned in correct sequence</div><div class="checklist-desc">Critical path identified. No blocking tasks assigned without prerequisites.</div></div></div>
+
+        <div class="checklist-item"><div class="checklist-checkbox"><input type="checkbox" data-category="predev"></div><div class="checklist-content"><div class="checklist-title">Time and effort estimations verified and approved by team leaders (includes 20% buffer)</div><div class="checklist-desc">Estimates include buffer time, documentation time, unit testing time.</div></div></div>
+
+        <div class="checklist-item"><div class="checklist-checkbox"><input type="checkbox" data-category="predev"></div><div class="checklist-content"><div class="checklist-title">Shared/common components identified and ownership assigned upfront</div><div class="checklist-desc">Common component directory created. Duplication prevented.</div></div></div>
+
+        <div class="checklist-item"><div class="checklist-checkbox"><input type="checkbox" data-category="predev"></div><div class="checklist-content"><div class="checklist-title">Impact analysis performed before every code change or CR</div><div class="checklist-desc">All affected modules identified. Stakeholders notified.</div></div></div>
+
+        <div class="checklist-item"><div class="checklist-checkbox"><input type="checkbox" data-category="predev"></div><div class="checklist-content"><div class="checklist-title">All communications, decisions, and approvals confirmed in writing</div><div class="checklist-desc">Email trails maintained. No verbal-only agreements.</div></div></div>
+        <div class="checklist-item"><div class="checklist-checkbox"><input type="checkbox" data-category="predev"></div><div class="checklist-content"><div class="checklist-title">All logic changes during sprint documented immediately</div><div class="checklist-desc">Any deviation from the original plan must be recorded immediately — what changed, why it changed, and who approved it.</div></div></div>
+    </details>
+
+</div>
+ <div class="phase-card" style="margin-top:1rem;">
+ 	
+    <!-- Category 2: UI & Frontend -->
+
+       <details class="testing-collapse" >
+
+    <summary class="checklist-category">
+        🎨  UI & Frontend
+    </summary>
+        <div class="checklist-item"><div class="checklist-checkbox"><input type="checkbox" data-category="ui"></div><div class="checklist-content"><div class="checklist-title">Central design system applied across all modules</div><div class="checklist-desc">Fonts, colors, spacing, icons from one shared design system.</div></div></div>
+        <div class="checklist-item"><div class="checklist-checkbox"><input type="checkbox" data-category="ui"></div><div class="checklist-content"><div class="checklist-title">Action buttons have both icon and label</div><div class="checklist-desc">Export, Download, Submit, Delete, Save buttons pair relevant icon with label.</div></div></div>
+        <div class="checklist-item"><div class="checklist-checkbox"><input type="checkbox" data-category="ui"></div><div class="checklist-content"><div class="checklist-title">Actionable buttons disabled when action not valid</div><div class="checklist-desc">Submit, Save, Delete buttons disabled when no selection, page loading, or required fields empty.</div></div></div>
+        <div class="checklist-item"><div class="checklist-checkbox"><input type="checkbox" data-category="ui"></div><div class="checklist-content"><div class="checklist-title">Empty states handled everywhere with friendly message</div><div class="checklist-desc">Every list, table, dropdown displays "No Data Found" message. No blank screens.</div></div></div>
+        <div class="checklist-item"><div class="checklist-checkbox"><input type="checkbox" data-category="ui"></div><div class="checklist-content"><div class="checklist-title">Wrap/truncate rules defined and tested for long text fields</div><div class="checklist-desc">Truncation and wrapping rules defined upfront. Tested with long content.</div></div></div>
+        <div class="checklist-item"><div class="checklist-checkbox"><input type="checkbox" data-category="ui"></div><div class="checklist-content"><div class="checklist-title">Table columns have max-width with text-overflow ellipsis</div><div class="checklist-desc">All columns have max-width set. Truncated text shows ellipsis.</div></div></div>
+        <div class="checklist-item"><div class="checklist-checkbox"><input type="checkbox" data-category="ui"></div><div class="checklist-content"><div class="checklist-title">Tooltips on hover for all truncated text</div><div class="checklist-desc">Any truncated text shows full content on hover via tooltip.</div></div></div>
+        <div class="checklist-item"><div class="checklist-checkbox"><input type="checkbox" data-category="ui"></div><div class="checklist-content"><div class="checklist-title">UI tested across browsers, screen sizes, and mobile devices</div><div class="checklist-desc">Cross-browser and responsive checks completed. All breakpoints tested.</div></div></div>
+        <div class="checklist-item"><div class="checklist-checkbox"><input type="checkbox" data-category="ui"></div><div class="checklist-content"><div class="checklist-title">Every async action shows loader, success, and error message</div><div class="checklist-desc">Loading indicator, success message on completion, error message on failure.</div></div></div>
+        <div class="checklist-item"><div class="checklist-checkbox"><input type="checkbox" data-category="ui"></div><div class="checklist-content"><div class="checklist-title">Failed API requests and critical operations provide meaningful error messages with Retry option</div><div class="checklist-desc">Whenever an API request or critical operation fails, display a clear and user-friendly error message along with a Retry option that allows the user to retry the operation without refreshing the page.</div></div></div>
+        <div class="checklist-item"><div class="checklist-checkbox"><input type="checkbox" data-category="ui"></div><div class="checklist-content"><div class="checklist-title">All UI text reviewed for grammar and clarity</div><div class="checklist-desc">Labels, button text, messages, tooltips checked for grammar and spelling.</div></div></div>
+        <div class="checklist-item"><div class="checklist-checkbox"><input type="checkbox" data-category="ui"></div><div class="checklist-content"><div class="checklist-title">Success/error message strings standardized using central constants file</div><div class="checklist-desc">messages.js or constants file used across app. No hardcoded message strings.</div></div></div>
+        <div class="checklist-item"><div class="checklist-checkbox"><input type="checkbox" data-category="ui"></div><div class="checklist-content"><div class="checklist-title">Double-click and rapid submit prevented on all submit buttons</div><div class="checklist-desc">Button disabled on first click, loader shown. Prevents duplicate API calls.</div></div></div>
+        <div class="checklist-item"><div class="checklist-checkbox"><input type="checkbox" data-category="ui"></div><div class="checklist-content"><div class="checklist-title">All user-facing text supports frontend localization</div><div class="checklist-desc">Labels, buttons, menus, tooltips, placeholders, validation messages, dialogs, notifications, and other UI text use the application's localization framework instead of hardcoded strings.</div></div></div>
+        <div class="checklist-item"><div class="checklist-checkbox"><input type="checkbox" data-category="ui"></div><div class="checklist-content"><div class="checklist-title">Translation keys maintained for every newly added UI text</div><div class="checklist-desc">Whenever new UI text is introduced, corresponding translation keys are added and kept synchronized across all supported language files.</div></div></div>
+        <div class="checklist-item"><div class="checklist-checkbox"><input type="checkbox" data-category="ui"></div><div class="checklist-content"><div class="checklist-title">Language switching updates all frontend and backend content</div><div class="checklist-desc">Changing the application language updates all UI labels, buttons, messages, validation texts, and backend-provided localized content consistently across the application.</div></div></div>
+        <div class="checklist-item"><div class="checklist-checkbox"><input type="checkbox" data-category="ui"></div><div class="checklist-content"><div class="checklist-title">All filter field heights consistent across all breakpoints</div><div class="checklist-desc">Every input, search bar, and dropdown in a filter row must render at the same height across all breakpoints.</div></div></div>
+ 
+<div class="checklist-item"><div class="checklist-checkbox"><input type="checkbox" data-category="ui"></div><div class="checklist-content"><div class="checklist-title">Date formats unified using one shared formatter across the entire feature</div><div class="checklist-desc">Use one shared formatDate utility everywhere. Compare the format in every field across the application.</div></div></div>
+    </details>
+</div>
+<div class="phase-card" style="margin-top:1rem;">
+     <!-- Category 3: API & Data -->
+        <details class="testing-collapse" >
+
+    <summary class="checklist-category">
+        🔌  API & Data
+    </summary>
+        <div class="checklist-item"><div class="checklist-checkbox"><input type="checkbox" data-category="api"></div><div class="checklist-content"><div class="checklist-title">Mandatory vs optional API params confirmed with backend team</div><div class="checklist-desc">Verified which parameters are truly required. No blocking on optional params.</div></div></div>
+        <div class="checklist-item"><div class="checklist-checkbox"><input type="checkbox" data-category="api"></div><div class="checklist-content"><div class="checklist-title">Primary key fields read-only in edit/update views</div><div class="checklist-desc">User ID, Record ID disabled or read-only in Edit/Update views.</div></div></div>
+        <div class="checklist-item"><div class="checklist-checkbox"><input type="checkbox" data-category="api"></div><div class="checklist-content"><div class="checklist-title">Single unified API used for both web and mobile</div><div class="checklist-desc">No separate endpoints for web and mobile doing the same thing.</div></div></div>
+        <div class="checklist-item"><div class="checklist-checkbox"><input type="checkbox" data-category="api"></div><div class="checklist-content"><div class="checklist-title">UI updates automatically after every CRUD operation</div><div class="checklist-desc">After create, update, delete - UI reflects new state. No manual refresh.</div></div></div>
+        <div class="checklist-item"><div class="checklist-checkbox"><input type="checkbox" data-category="api"></div><div class="checklist-content"><div class="checklist-title">Dependency checks performed before delete/update with warnings</div><div class="checklist-desc">Check if record referenced elsewhere. Show warning listing dependencies.</div></div></div>
+        <div class="checklist-item"><div class="checklist-checkbox"><input type="checkbox" data-category="api"></div><div class="checklist-content"><div class="checklist-title">Search tested for both partial and full-match with 500+ records</div><div class="checklist-desc">Performance verified with datasets of 500+ records.</div></div></div>
+        <div class="checklist-item"><div class="checklist-checkbox"><input type="checkbox" data-category="api"></div><div class="checklist-content"><div class="checklist-title">Dropdowns tested with 100+ and 500+ items with auto-populate</div><div class="checklist-desc">Edit/View pages correctly display pre-selected values with large datasets.</div></div></div>
+        <div class="checklist-item"><div class="checklist-checkbox"><input type="checkbox" data-category="api"></div><div class="checklist-content"><div class="checklist-title">Null and undefined values handled gracefully</div><div class="checklist-desc">API responses with null/undefined show sensible defaults, not crashes.</div></div></div>
+        
+<div class="checklist-item"><div class="checklist-checkbox"><input type="checkbox" data-category="api"></div><div class="checklist-content"><div class="checklist-title">Endpoint receives ALL active params the user has applied</div><div class="checklist-desc">Every field visible to the user must also be passed to the API call. Never silently drop active filters or selections.</div></div></div>
+        <div class="checklist-item"><div class="checklist-checkbox"><input type="checkbox" data-category="api"></div><div class="checklist-content"><div class="checklist-title">All request and response object schemas are fully defined in Swagger/OpenAPI models</div><div class="checklist-desc">Every API endpoint documents complete request and response models in Swagger/OpenAPI, including all object fields, nested objects, data types, required and optional fields, nullable fields, validation rules, default values, enums, example payloads, and success/error response schemas. Swagger models must always reflect the latest implementation.</div></div></div>
+    </details>
+</div>
+        <div class="phase-card" style="margin-top:1rem;">
+        <!-- Category 5: Security -->
+        <details class="testing-collapse" >
+
+    <summary class="checklist-category">
+        🔒  Security
+    </summary>
+        <div class="checklist-item"><div class="checklist-checkbox"><input type="checkbox" data-category="sec"></div><div class="checklist-content"><div class="checklist-title">Authentication tokens sent via secure headers, never in URL</div><div class="checklist-desc">Never expose tokens in URL. Always use headers.</div></div></div>
+        <div class="checklist-item"><div class="checklist-checkbox"><input type="checkbox" data-category="sec"></div><div class="checklist-content"><div class="checklist-title">File uploads validated using MIME type and magic bytes</div><div class="checklist-desc">Never trust file extension. Validate actual MIME type.</div></div></div>
+        <div class="checklist-item"><div class="checklist-checkbox"><input type="checkbox" data-category="sec"></div><div class="checklist-content"><div class="checklist-title">Debug console logs removed and blocked before production</div><div class="checklist-desc">No sensitive data logged. ESLint rules prevent accidental logging.</div></div></div>
+        <div class="checklist-item"><div class="checklist-checkbox"><input type="checkbox" data-category="sec"></div><div class="checklist-content"><div class="checklist-title">Rate limiting implemented on all API endpoints</div><div class="checklist-desc">Frontend doesn't trigger excessive retries. Backend enforces limits.</div></div></div>
+        <div class="checklist-item"><div class="checklist-checkbox"><input type="checkbox" data-category="sec"></div><div class="checklist-content"><div class="checklist-title">Local Storage reviewed for sensitive information</div><div class="checklist-desc">Local Storage contains no passwords, secrets, confidential information, or other sensitive user data. Authentication tokens follow project security requirements.</div></div></div>
+        <div class="checklist-item"><div class="checklist-checkbox"><input type="checkbox" data-category="sec"></div><div class="checklist-content"><div class="checklist-title">Client-side storage cleared during logout</div><div class="checklist-desc">Logout removes all user data from Local Storage, Session Storage, cached authentication data, and user-specific application state before redirecting to the login page.</div></div></div>
+        <div class="checklist-item"><div class="checklist-checkbox"><input type="checkbox" data-category="sec"></div><div class="checklist-content"><div class="checklist-title">Logged-out users cannot restore previous authenticated session</div><div class="checklist-desc">After logout, reopening the application does not restore the previous authenticated session, and protected routes remain inaccessible until the user logs in again.</div></div></div>
+        </details>
+        </div>
+             <!-- Category 6: Performance & Code Quality -->
+        <!-- <div class="checklist-category">⚡ 6. Performance & Code Quality</div>
+        <div class="checklist-item"><div class="checklist-checkbox"><input type="checkbox" data-category="perf"></div><div class="checklist-content"><div class="checklist-title">Code follows agreed coding standards and naming conventions</div><div class="checklist-desc">Linting rules enforced. Naming consistent across all layers.</div></div></div>
+        <div class="checklist-item"><div class="checklist-checkbox"><input type="checkbox" data-category="perf"></div><div class="checklist-content"><div class="checklist-title">Query performance tested with large datasets (500+ records)</div><div class="checklist-desc">List and search features tested with 500+ records. Indexes added.</div></div></div>
+        <div class="checklist-item"><div class="checklist-checkbox"><input type="checkbox" data-category="perf"></div><div class="checklist-content"><div class="checklist-title">Audit logs maintained for all critical data changes</div><div class="checklist-desc">User, timestamp, and change details recorded for critical operations.</div></div></div>
+        <div class="checklist-item"><div class="checklist-checkbox"><input type="checkbox" data-category="perf"></div><div class="checklist-content"><div class="checklist-title">Concurrency control implemented for multi-user edits</div><div class="checklist-desc">Optimistic locking or version-based conflict detection in place.</div></div></div>
+        <div class="checklist-item"><div class="checklist-checkbox"><input type="checkbox" data-category="perf"></div><div class="checklist-content"><div class="checklist-title">No N+1 queries or DB calls in loops</div><div class="checklist-desc">Query optimization applied. Batch loading where appropriate.</div></div></div> -->
+
+        <!-- Category 7: Pagination -->
+         <div class="phase-card" style="margin-top:1rem;">
+        <details class="testing-collapse" >
+
+    <summary class="checklist-category">
+        📄  Pagination Best Practices
+    </summary>
+        <div class="checklist-item"><div class="checklist-checkbox"><input type="checkbox" data-category="pagination"></div><div class="checklist-content"><div class="checklist-title">Filters and search linked to pagination - page resets to 1 on filter change</div><div class="checklist-desc">When user applies filter or search, page number reset to 1 before API call.</div></div></div>
+        <div class="checklist-item"><div class="checklist-checkbox"><input type="checkbox" data-category="pagination"></div><div class="checklist-content"><div class="checklist-title">Pagination state preserved on navigation (Back button)</div><div class="checklist-desc">Store pagination state in URL query parameters or session state.</div></div></div>
+        <div class="checklist-item"><div class="checklist-checkbox"><input type="checkbox" data-category="pagination"></div><div class="checklist-content"><div class="checklist-title">Sorting resets pagination to the first page</div><div class="checklist-desc">Whenever sorting changes, the current page resets to Page 1 before requesting sorted data to prevent invalid or empty results.</div></div></div>
+        </details>
+        </div>
+
+        <!-- Category 8: Dropdowns -->
+          <div class="phase-card" style="margin-top:1rem;">
+        <details class="testing-collapse" >
+
+    <summary class="checklist-category">
+        🔽  Dropdowns & Select Inputs
+    </summary>
+        <div class="checklist-item"><div class="checklist-checkbox"><input type="checkbox" data-category="dropdowns"></div><div class="checklist-content"><div class="checklist-title">Combo boxes implement server-side search for lists >50 items</div><div class="checklist-desc">Typed text sent to backend API as search parameter.</div></div></div>
+        <div class="checklist-item"><div class="checklist-checkbox"><input type="checkbox" data-category="dropdowns"></div><div class="checklist-content"><div class="checklist-title">Child dropdowns cleared when parent changes</div><div class="checklist-desc">Parent onChange triggers child value reset AND option list reload.</div></div></div>
+        <div class="checklist-item"><div class="checklist-checkbox"><input type="checkbox" data-category="dropdowns"></div><div class="checklist-content"><div class="checklist-title">Clear/unselect option provided for optional fields</div><div class="checklist-desc">Users not forced to select value if field not required.</div></div></div>
+        </details>
+        </div>
+
+        <!-- Category 9: Routing -->
+         <div class="phase-card" style="margin-top:1rem;">
+        <details class="testing-collapse" >
+
+    <summary class="checklist-category">
+        🧭  Routing & Navigation Guards
+    </summary>
+        <div class="checklist-item"><div class="checklist-checkbox"><input type="checkbox" data-category="routing"></div><div class="checklist-content"><div class="checklist-title">Every authenticated route protected with guard</div><div class="checklist-desc">Redirect to login if not authenticated. Check in router, not inside component.</div></div></div>
+        <div class="checklist-item"><div class="checklist-checkbox"><input type="checkbox" data-category="routing"></div><div class="checklist-content"><div class="checklist-title">Unsaved-changes guard implemented</div><div class="checklist-desc">Confirmation dialog if user modified form and attempts to navigate away.</div></div></div>
+        <div class="checklist-item"><div class="checklist-checkbox"><input type="checkbox" data-category="routing"></div><div class="checklist-content"><div class="checklist-title">404 and catch-all routes handled explicitly</div><div class="checklist-desc">Friendly 404 page for any unmatched route.</div></div></div>
+
+        </details></div>
+
+        <!-- Category 10: Skeleton Screens -->
+        <div class="phase-card" style="margin-top:1rem;"> 
+       <details class="testing-collapse" >
+
+    <summary class="checklist-category">
+        💀  Skeleton Screens & Loading States
+    </summary>
+        <div class="checklist-item"><div class="checklist-checkbox"><input type="checkbox" data-category="skeleton"></div><div class="checklist-content"><div class="checklist-title">Skeleton screen shown within 100ms of data request starting</div><div class="checklist-desc">Skeleton mirrors real content layout. Appears immediately.</div></div></div>
+        <div class="checklist-item"><div class="checklist-checkbox"><input type="checkbox" data-category="skeleton"></div><div class="checklist-content"><div class="checklist-title">Shimmer animation used for inline content (not spinners)</div><div class="checklist-desc">Left-to-right shimmer animation for cards, tables, lists.</div></div></div>
+</details></div>
+
+        <!-- Category 11: Debouncing -->
+         <div class="phase-card" style="margin-top:1rem;"> 
+        <details class="testing-collapse" >
+
+    <summary class="checklist-category">
+        ⏱️  Input Debouncing & Throttling
+    </summary>
+
+        <div class="checklist-item"><div class="checklist-checkbox"><input type="checkbox" data-category="debounce"></div><div class="checklist-content"><div class="checklist-title">Debounce used for search and filter inputs (300-400ms)</div><div class="checklist-desc">Fire only after user stops typing. Reset timer on each keystroke.</div></div></div>
+        <div class="checklist-item"><div class="checklist-checkbox"><input type="checkbox" data-category="debounce"></div><div class="checklist-content"><div class="checklist-title">Previous API request cancelled before sending new one (AbortController)</div><div class="checklist-desc">Prevents race conditions where stale response overrides fresh data.</div></div></div>
+    </details></div>
+
+        <!-- Category 12: Timezone -->
+         <div class="phase-card" style="margin-top:1rem;"> 
+        <details class="testing-collapse" >
+
+    <summary class="checklist-category">
+        🌍  Timezone Handling
+    </summary>
+        <div class="checklist-item"><div class="checklist-checkbox"><input type="checkbox" data-category="timezone"></div><div class="checklist-content"><div class="checklist-title">All dates stored in UTC (decision made at project start)</div><div class="checklist-desc">Storage standard agreed. Followed by entire team.</div></div></div>
+        <div class="checklist-item"><div class="checklist-checkbox"><input type="checkbox" data-category="timezone"></div><div class="checklist-content"><div class="checklist-title">Frontend converts UTC to local time for display</div><div class="checklist-desc">User sees time in their own timezone, not UTC.</div></div></div>
+        <div class="checklist-item"><div class="checklist-checkbox"><input type="checkbox" data-category="timezone"></div><div class="checklist-content"><div class="checklist-title">Frontend converts local time to UTC before POST/PUT requests</div><div class="checklist-desc">User-selected local time converted to UTC before sending.</div></div></div>
+        </details></div>
+
+        <!-- Category 15: Reusable Components -->
+         <div class="phase-card" style="margin-top:1rem;"> 
+        <details class="testing-collapse" >
+
+    <summary class="checklist-category">
+        🧩  Reusable Components
+    </summary>
+        <div class="checklist-item"><div class="checklist-checkbox"><input type="checkbox" data-category="reusable"></div><div class="checklist-content"><div class="checklist-title">Shared components free of hardcoded context-specific styles</div><div class="checklist-desc">No fixed padding or heights. Expose className or style override props.</div></div></div>
+        <div class="checklist-item"><div class="checklist-checkbox"><input type="checkbox" data-category="reusable"></div><div class="checklist-content"><div class="checklist-title">Reusable components tested with empty, loading, and error states</div><div class="checklist-desc">Components handle empty data, loading spinner, error fallback.</div></div></div>
+        <div class="checklist-item"><div class="checklist-checkbox"><input type="checkbox" data-category="reusable"></div><div class="checklist-content"><div class="checklist-title">Shared/Common folder checked before building any new component</div><div class="checklist-desc">Before starting any new component, search the Shared/Common folder first. Never build something that already exists.</div></div></div>     
+        <div class="checklist-item"><div class="checklist-checkbox"><input type="checkbox" data-category="reusable"></div><div class="checklist-content"><div class="checklist-title">Unused/dead code reviewed and removed after feature changes</div><div class="checklist-desc">Code that is no longer called removed. No dead code accumulation.</div></div></div>
+        </details></div>
+        <!-- Category 16: State Management -->
+         <div class="phase-card" style="margin-top:1rem;"> 
+        <details class="testing-collapse" >
+
+    <summary class="checklist-category">
+        📝  State & Form Management
+    </summary>
+        <div class="checklist-item"><div class="checklist-checkbox"><input type="checkbox" data-category="state"></div><div class="checklist-content"><div class="checklist-title">Forms and modals fully reset state on open and after submit</div><div class="checklist-desc">Unified handleClose function clears all form state. Cancel, Submit, Esc keys tested.</div></div></div>
+        <div class="checklist-item"><div class="checklist-checkbox"><input type="checkbox" data-category="state"></div><div class="checklist-content"><div class="checklist-title">Table state (filters, pagination, search) preserved on navigation back</div><div class="checklist-desc">URL query parameters or session storage used. State restored on Back button.</div></div></div>
+        <div class="checklist-item"><div class="checklist-checkbox"><input type="checkbox" data-category="state"></div><div class="checklist-content"><div class="checklist-title">Child fields reset automatically when parent field changes</div><div class="checklist-desc">Whenever a parent field changes, all dependent child fields must be cleared and their option lists reloaded.</div></div></div>
+        <div class="checklist-item"><div class="checklist-checkbox"><input type="checkbox" data-category="state"></div><div class="checklist-content"><div class="checklist-title">App handles null, undefined, and deleted data without crashing</div><div class="checklist-desc">Every component handles null, undefined, empty arrays gracefully.</div></div></div>
+    </details></div>
+
+        <!-- Category 17: Responsive Design -->
+         <div class="phase-card" style="margin-top:1rem;"> 
+        <details class="testing-collapse" >
+
+    <summary class="checklist-category">
+        📱  Responsive Design & UI Consistency
+    </summary>
+        <div class="checklist-item"><div class="checklist-checkbox"><input type="checkbox" data-category="responsive"></div><div class="checklist-content"><div class="checklist-title">Design system variables used in every component (no hardcoded values)</div><div class="checklist-desc">Colors, fonts, spacing from design system. No hardcoded values.</div></div></div>
+        <div class="checklist-item"><div class="checklist-checkbox"><input type="checkbox" data-category="responsive"></div><div class="checklist-content"><div class="checklist-title">Text wrap, truncation, and tooltip rules defined globally</div><div class="checklist-desc">Table cells: truncate ellipsis + tooltip. Card titles: 2 lines max.</div></div></div>
+        <div class="checklist-item"><div class="checklist-checkbox"><input type="checkbox" data-category="responsive"></div><div class="checklist-content"><div class="checklist-title">All text labels, button labels, and messages standardized</div><div class="checklist-desc">Sentence case for labels/headings. Title case for buttons.</div></div></div>
+        <div class="checklist-item"><div class="checklist-checkbox"><input type="checkbox" data-category="responsive"></div><div class="checklist-content"><div class="checklist-title">Responsive testing completed on all breakpoints</div><div class="checklist-desc">Desktop, laptop, tablet, mobile tested.</div></div></div>
+    </details></div>
+    <div class="phase-card" style="margin-top:1rem;">
+    <details class="testing-collapse">
+ 
+        <summary class="checklist-category">
+            👥 Team & Process
+        </summary>
+ 
+        <div class="checklist-item"><div class="checklist-checkbox"><input type="checkbox" data-category="team"></div><div class="checklist-content"><div class="checklist-title">Cross-team logic review conducted after every significant change</div><div class="checklist-desc">After any significant logic change, hold a brief review with all teams (web, mobile, backend) to align on the impact.</div></div></div>
+ 
+        <div class="checklist-item"><div class="checklist-checkbox"><input type="checkbox" data-category="team"></div><div class="checklist-content"><div class="checklist-title">One final decision agreed upon before coding when multiple solutions were proposed</div><div class="checklist-desc">Arrange a team meeting to evaluate options and commit to a single approach. Do not start coding until the decision is made.</div></div></div>
+ 
+        <div class="checklist-item"><div class="checklist-checkbox"><input type="checkbox" data-category="team"></div><div class="checklist-content"><div class="checklist-title">Daily stand-up kept to maximum 15 minutes</div><div class="checklist-desc">Stand-ups must cover only: what was done, what is planned, and any blockers. Extended discussions must be moved to a separate focused meeting.</div></div></div>
+ 
+        <div class="checklist-item"><div class="checklist-checkbox"><input type="checkbox" data-category="team"></div><div class="checklist-content"><div class="checklist-title">Duplicate work prevented by announcing new components in daily sync</div><div class="checklist-desc">Before building any component, announce it in the daily stand-up and check the shared/common folder. Two developers must never unknowingly build the same component.</div></div></div>
+ 
+    </details>
+</div>
+    <!-- </div>-->
+     <h3 >Coding Phase</h3>
+     <div class="phase-card" style="margin-top:1rem;"> 
+     
+        
+            
+  
             <div class="phase-content">
+              
                 <div class="best-practices">
                     <div class="section-title">📚 Industry Best Practices</div>
                     <ul class="practice-list">
@@ -1204,9 +1559,35 @@
         <table class="rasci-table">
         <thead><tr><th>Responsible</th><th>Accountable</th><th>Supportive</th><th>Consulted</th><th>Informed</th></tr></thead>
         <tr><td class="rasci-R">QA</td><td class="rasci-A">QA</td><td class="rasci-S">Dev team</td><td class="rasci-C">Architect, CTO</td><td class="rasci-I">Client</td><tr></table>
+            <div class="phase-card" style="margin-top:1rem;">
+                 <!-- Category 4: Testing
+        Testing Checklist -->
+<details class="testing-collapse" >
+
+    <summary class="checklist-category">
+        🧪 Pre-requisites of testing
+        <span class="collapse-arrow"></span>
+    </summary>
+
+    <div class="checklist-item"><div class="checklist-checkbox"><input type="checkbox" data-category="test"></div><div class="checklist-content"><div class="checklist-title">Unit test cases documented and marked passed for every module</div><div class="checklist-desc">Written test case list created. Each case marked passed before task done.</div></div></div>
+
+    <div class="checklist-item"><div class="checklist-checkbox"><input type="checkbox" data-category="test"></div><div class="checklist-content"><div class="checklist-title">Edge cases tested (empty input, negative numbers, decimals, boundary values)</div><div class="checklist-desc">Test empty string, negative numbers, decimals, zero, very large numbers.</div></div></div>
+
+    <div class="checklist-item"><div class="checklist-checkbox"><input type="checkbox" data-category="test"></div><div class="checklist-content"><div class="checklist-title">All filter combinations tested, including no filter selected</div><div class="checklist-desc">Every possible combination of filters tested. Results valid.</div></div></div>
+    <div class="checklist-item"><div class="checklist-checkbox"><input type="checkbox" data-category="test"></div><div class="checklist-content"><div class="checklist-title">Input validation covers both client-side and server-side</div><div class="checklist-desc">Never rely on client-side validation alone. Both sides validated.</div></div></div>
+    <div class="checklist-item"><div class="checklist-checkbox"><input type="checkbox" data-category="test"></div><div class="checklist-content"><div class="checklist-title">Validation messages clear, specific, and actionable</div><div class="checklist-desc">No raw error codes. Tells user exactly what's wrong and how to fix.</div></div></div>
+    <div class="checklist-item"><div class="checklist-checkbox"><input type="checkbox" data-category="test"></div><div class="checklist-content"><div class="checklist-title">Timezone handling tested and standardized to UTC across system</div><div class="checklist-desc">All dates stored in UTC. Conversion tested across timezones.</div></div></div>
+    <div class="checklist-item"><div class="checklist-checkbox"><input type="checkbox" data-category="test"></div><div class="checklist-content"><div class="checklist-title">Build verification completed before QA handover</div><div class="checklist-desc">Unit testing, API testing, functional testing completed by developer.</div></div></div>
+    <div class="checklist-item"><div class="checklist-checkbox"><input type="checkbox" data-category="test"></div><div class="checklist-content"><div class="checklist-title">Production-like data used in testing environments</div><div class="checklist-desc">Production-like data volume created before testing.</div></div></div>
+
+</details> 
+            </div>
         
-		<h3>Testing Phase</h3>
+		
+        <h3 >Testing Phase</h3>
 		<div class="phase-card" style="margin-top:1rem;">
+            
+            
             <div class="phase-content">
                 <div class="best-practices">
                     <div class="section-title">📚 Industry Best Practices</div>
@@ -1249,8 +1630,26 @@
         <thead><tr><th>Responsible</th><th>Accountable</th><th>Supportive</th><th>Consulted</th><th>Informed</th></tr></thead>
         <tr><td class="rasci-R">QA</td><td class="rasci-A">DevOps</td><td class="rasci-S">Dev team</td><td class="rasci-C">Architect, CTO</td><td class="rasci-I">Client</td></tr></table>
        
-  <h3>Performance Testing</h3>
-	   <div class="phase-card" style="margin-top:1rem;">
+            
+    <!-- Category 6: Performance & Code Quality -->
+     <div class="phase-card" style="margin-top:1rem;">
+        
+
+<details class="testing-collapse" >
+
+    <summary class="checklist-category">
+        ⚡ Performance & Code Quality
+    </summary>
+        <div class="checklist-item"><div class="checklist-checkbox"><input type="checkbox" data-category="perf"></div><div class="checklist-content"><div class="checklist-title">Code follows agreed coding standards and naming conventions</div><div class="checklist-desc">Linting rules enforced. Naming consistent across all layers.</div></div></div>
+        <div class="checklist-item"><div class="checklist-checkbox"><input type="checkbox" data-category="perf"></div><div class="checklist-content"><div class="checklist-title">Query performance tested with large datasets (500+ records)</div><div class="checklist-desc">List and search features tested with 500+ records. Indexes added.</div></div></div>
+        <div class="checklist-item"><div class="checklist-checkbox"><input type="checkbox" data-category="perf"></div><div class="checklist-content"><div class="checklist-title">Audit logs maintained for all critical data changes</div><div class="checklist-desc">User, timestamp, and change details recorded for critical operations.</div></div></div>
+        <div class="checklist-item"><div class="checklist-checkbox"><input type="checkbox" data-category="perf"></div><div class="checklist-content"><div class="checklist-title">Concurrency control implemented for multi-user edits</div><div class="checklist-desc">Optimistic locking or version-based conflict detection in place.</div></div></div>
+        <div class="checklist-item"><div class="checklist-checkbox"><input type="checkbox" data-category="perf"></div><div class="checklist-content"><div class="checklist-title">No N+1 queries or DB calls in loops</div><div class="checklist-desc">Query optimization applied. Batch loading where appropriate.</div></div></div>
+
+        </details></div>
+        <h3 >Performance Testing</h3>
+        <div class="phase-card" style="margin-top:1rem;">
+	   
             <div class="phase-content">
                 <div class="best-practices">
                     <div class="section-title">📚 Industry Best Practices</div>
@@ -1283,6 +1682,7 @@
             </div>
         </div>
     </div>
+    
 
     <!-- PHASE 8: Security Testing -->
     <div class="card" id="phase8">
@@ -1292,7 +1692,16 @@
         <table class="rasci-table">
         <thead><tr><th>Responsible</th><th>Accountable</th><th>Supportive</th><th>Consulted</th><th>Informed</th></tr></thead>
         <tr><td class="rasci-R">QA</td><td class="rasci-A">DevOps</td><td class="rasci-S">Dev team</td><td class="rasci-C">Architect, CTO</td><td class="rasci-I">Client</td></td></table>
-      <h3>Security Testing</h3>   
+      <h3>Security Testing</h3>
+       <!-- <div class="checklist-category">🔒 5. Security</div>
+        <div class="checklist-item"><div class="checklist-checkbox"><input type="checkbox" data-category="sec"></div><div class="checklist-content"><div class="checklist-title">Authentication tokens sent via secure headers, never in URL</div><div class="checklist-desc">Never expose tokens in URL. Always use headers.</div></div></div>
+        <div class="checklist-item"><div class="checklist-checkbox"><input type="checkbox" data-category="sec"></div><div class="checklist-content"><div class="checklist-title">File uploads validated using MIME type and magic bytes</div><div class="checklist-desc">Never trust file extension. Validate actual MIME type.</div></div></div>
+        <div class="checklist-item"><div class="checklist-checkbox"><input type="checkbox" data-category="sec"></div><div class="checklist-content"><div class="checklist-title">Debug console logs removed and blocked before production</div><div class="checklist-desc">No sensitive data logged. ESLint rules prevent accidental logging.</div></div></div>
+        <div class="checklist-item"><div class="checklist-checkbox"><input type="checkbox" data-category="sec"></div><div class="checklist-content"><div class="checklist-title">Rate limiting implemented on all API endpoints</div><div class="checklist-desc">Frontend doesn't trigger excessive retries. Backend enforces limits.</div></div></div>
+        <div class="checklist-item"><div class="checklist-checkbox"><input type="checkbox" data-category="sec"></div><div class="checklist-content"><div class="checklist-title">Local Storage reviewed for sensitive information</div><div class="checklist-desc">Local Storage contains no passwords, secrets, confidential information, or other sensitive user data. Authentication tokens follow project security requirements.</div></div></div>
+        <div class="checklist-item"><div class="checklist-checkbox"><input type="checkbox" data-category="sec"></div><div class="checklist-content"><div class="checklist-title">Client-side storage cleared during logout</div><div class="checklist-desc">Logout removes all user data from Local Storage, Session Storage, cached authentication data, and user-specific application state before redirecting to the login page.</div></div></div>
+        <div class="checklist-item"><div class="checklist-checkbox"><input type="checkbox" data-category="sec"></div><div class="checklist-content"><div class="checklist-title">Logged-out users cannot restore previous authenticated session</div><div class="checklist-desc">After logout, reopening the application does not restore the previous authenticated session, and protected routes remain inaccessible until the user logs in again.</div></div></div>
+        -->
 		<div class="phase-card" style="margin-top:1rem;">
             <div class="phase-content">
                 <div class="best-practices">
@@ -1348,7 +1757,21 @@
         </ul>
         <table class="rasci-table"><thead><tr><th>Responsible</th><th>Accountable</th><th>Supportive</th><th>Consulted</th><th>Informed</th></tr></thead>
         <tr><td class="rasci-R">DevOps</td><td class="rasci-A">Tech leads</td><td class="rasci-S">Dev team</td><td class="rasci-C">QA, Architect, CTO</td><td class="rasci-I">Client</td></tr></table>
-        <h3>Deployment Phase</h3>
+        
+        <div class="phase-card" style="margin-top:1rem;">
+         <!-- Category 14: Post-Development -->
+        <details class="testing-collapse" >
+
+    <summary class="checklist-category">
+        📦  Post-Development & Change Management
+    </summary>
+
+    <div class="checklist-item"><div class="checklist-checkbox"><input type="checkbox" data-category="postdev"></div><div class="checklist-content"><div class="checklist-title">Every Change Request tracked and fully documented</div><div class="checklist-desc">What changed, why, who approved, impact documented.</div></div></div>
+    <div class="checklist-item"><div class="checklist-checkbox"><input type="checkbox" data-category="postdev"></div><div class="checklist-content"><div class="checklist-title">Impact analysis performed and all affected modules re-tested after every fix/CR</div><div class="checklist-desc">Never assume change is isolated. Identify and re-test all affected modules.</div></div></div>
+    <div class="checklist-item"><div class="checklist-checkbox"><input type="checkbox" data-category="postdev"></div><div class="checklist-content"><div class="checklist-title">HLD and LLD documents updated to reflect actual implemented state</div><div class="checklist-desc">Design documents match actual system, not original plan.</div></div></div>
+
+</details></div>
+<h3>Deployment Phase</h3>
 		<div class="phase-card" style="margin-top:1rem;">
             <div class="phase-content">
                 <div class="best-practices">
@@ -1531,149 +1954,11 @@
         </ul>
     </div>
 
-    <!-- ==================== MASTER PROJECT CHECKLIST (FULL) ==================== -->
-    <div class="card" id="master-checklist">
-        <h2>21. 🎯 MASTER PROJECT CHECKLIST</h2>
-        <p><em>Based on lessons learned from 150+ project issues and industry best practices. Each item must be verified before phase completion.</em></p>
-
-        <div class="stats">
-            <div class="stat-card"><span class="stat-number">145+</span><br>Checklist Items</div>
-            <div class="stat-card"><span class="stat-number">12</span><br>Categories</div>
-            <div class="stat-card"><span class="stat-number">100%</span><br>TIER 1 Mandatory</div>
-        </div>
-
-        <!-- Category 1: Pre-Development & Planning -->
-        <div class="checklist-category">📋 1. Pre-Development & Planning</div>
-        <div class="checklist-item"><div class="checklist-checkbox"><input type="checkbox" data-category="predev"></div><div class="checklist-content"><div class="checklist-title">All requirements clarified and signed off in writing before coding began</div><div class="checklist-desc">Every field, rule, and workflow confirmed with client. Written/email sign-off obtained.</div></div></div>
-        <div class="checklist-item"><div class="checklist-checkbox"><input type="checkbox" data-category="predev"></div><div class="checklist-content"><div class="checklist-title">Team studied and understood client's business domain before development</div><div class="checklist-desc">Domain knowledge acquired, business terms understood, workflows analyzed.</div></div></div>
-        <div class="checklist-item"><div class="checklist-checkbox"><input type="checkbox" data-category="predev"></div><div class="checklist-content"><div class="checklist-title">DB design finalized and approved before development</div><div class="checklist-desc">ER diagrams, relationships, constraints reviewed. Schema approved by architect.</div></div></div>
-        <div class="checklist-item"><div class="checklist-checkbox"><input type="checkbox" data-category="predev"></div><div class="checklist-content"><div class="checklist-title">API Spec created and agreed upon by FE, BE, and Mobile teams</div><div class="checklist-desc">All endpoints, request/response schemas, data types documented and approved.</div></div></div>
-        <div class="checklist-item"><div class="checklist-checkbox"><input type="checkbox" data-category="predev"></div><div class="checklist-content"><div class="checklist-title">Task dependencies mapped and assigned in correct sequence</div><div class="checklist-desc">Critical path identified. No blocking tasks assigned without prerequisites.</div></div></div>
-        <div class="checklist-item"><div class="checklist-checkbox"><input type="checkbox" data-category="predev"></div><div class="checklist-content"><div class="checklist-title">Time and effort estimations verified and approved by team leaders (includes 20% buffer)</div><div class="checklist-desc">Estimates include buffer time, documentation time, unit testing time.</div></div></div>
-        <div class="checklist-item"><div class="checklist-checkbox"><input type="checkbox" data-category="predev"></div><div class="checklist-content"><div class="checklist-title">Shared/common components identified and ownership assigned upfront</div><div class="checklist-desc">Common component directory created. Duplication prevented.</div></div></div>
-        <div class="checklist-item"><div class="checklist-checkbox"><input type="checkbox" data-category="predev"></div><div class="checklist-content"><div class="checklist-title">Impact analysis performed before every code change or CR</div><div class="checklist-desc">All affected modules identified. Stakeholders notified.</div></div></div>
-        <div class="checklist-item"><div class="checklist-checkbox"><input type="checkbox" data-category="predev"></div><div class="checklist-content"><div class="checklist-title">All communications, decisions, and approvals confirmed in writing</div><div class="checklist-desc">Email trails maintained. No verbal-only agreements.</div></div></div>
-
-        <!-- Category 2: UI & Frontend -->
-        <div class="checklist-category">🎨 2. UI & Frontend</div>
-        <div class="checklist-item"><div class="checklist-checkbox"><input type="checkbox" data-category="ui"></div><div class="checklist-content"><div class="checklist-title">Central design system applied across all modules</div><div class="checklist-desc">Fonts, colors, spacing, icons from one shared design system.</div></div></div>
-        <div class="checklist-item"><div class="checklist-checkbox"><input type="checkbox" data-category="ui"></div><div class="checklist-content"><div class="checklist-title">Action buttons have both icon and label</div><div class="checklist-desc">Export, Download, Submit, Delete, Save buttons pair relevant icon with label.</div></div></div>
-        <div class="checklist-item"><div class="checklist-checkbox"><input type="checkbox" data-category="ui"></div><div class="checklist-content"><div class="checklist-title">Actionable buttons disabled when action not valid</div><div class="checklist-desc">Submit, Save, Delete buttons disabled when no selection, page loading, or required fields empty.</div></div></div>
-        <div class="checklist-item"><div class="checklist-checkbox"><input type="checkbox" data-category="ui"></div><div class="checklist-content"><div class="checklist-title">Empty states handled everywhere with friendly message</div><div class="checklist-desc">Every list, table, dropdown displays "No Data Found" message. No blank screens.</div></div></div>
-        <div class="checklist-item"><div class="checklist-checkbox"><input type="checkbox" data-category="ui"></div><div class="checklist-content"><div class="checklist-title">Wrap/truncate rules defined and tested for long text fields</div><div class="checklist-desc">Truncation and wrapping rules defined upfront. Tested with long content.</div></div></div>
-        <div class="checklist-item"><div class="checklist-checkbox"><input type="checkbox" data-category="ui"></div><div class="checklist-content"><div class="checklist-title">Table columns have max-width with text-overflow ellipsis</div><div class="checklist-desc">All columns have max-width set. Truncated text shows ellipsis.</div></div></div>
-        <div class="checklist-item"><div class="checklist-checkbox"><input type="checkbox" data-category="ui"></div><div class="checklist-content"><div class="checklist-title">Tooltips on hover for all truncated text</div><div class="checklist-desc">Any truncated text shows full content on hover via tooltip.</div></div></div>
-        <div class="checklist-item"><div class="checklist-checkbox"><input type="checkbox" data-category="ui"></div><div class="checklist-content"><div class="checklist-title">UI tested across browsers, screen sizes, and mobile devices</div><div class="checklist-desc">Cross-browser and responsive checks completed. All breakpoints tested.</div></div></div>
-        <div class="checklist-item"><div class="checklist-checkbox"><input type="checkbox" data-category="ui"></div><div class="checklist-content"><div class="checklist-title">Every async action shows loader, success, and error message</div><div class="checklist-desc">Loading indicator, success message on completion, error message on failure.</div></div></div>
-        <div class="checklist-item"><div class="checklist-checkbox"><input type="checkbox" data-category="ui"></div><div class="checklist-content"><div class="checklist-title">All UI text reviewed for grammar and clarity</div><div class="checklist-desc">Labels, button text, messages, tooltips checked for grammar and spelling.</div></div></div>
-        <div class="checklist-item"><div class="checklist-checkbox"><input type="checkbox" data-category="ui"></div><div class="checklist-content"><div class="checklist-title">Success/error message strings standardized using central constants file</div><div class="checklist-desc">messages.js or constants file used across app. No hardcoded message strings.</div></div></div>
-        <div class="checklist-item"><div class="checklist-checkbox"><input type="checkbox" data-category="ui"></div><div class="checklist-content"><div class="checklist-title">Double-click and rapid submit prevented on all submit buttons</div><div class="checklist-desc">Button disabled on first click, loader shown. Prevents duplicate API calls.</div></div></div>
-
-        <!-- Category 3: API & Data -->
-        <div class="checklist-category">🔌 3. API & Data</div>
-        <div class="checklist-item"><div class="checklist-checkbox"><input type="checkbox" data-category="api"></div><div class="checklist-content"><div class="checklist-title">Mandatory vs optional API params confirmed with backend team</div><div class="checklist-desc">Verified which parameters are truly required. No blocking on optional params.</div></div></div>
-        <div class="checklist-item"><div class="checklist-checkbox"><input type="checkbox" data-category="api"></div><div class="checklist-content"><div class="checklist-title">Primary key fields read-only in edit/update views</div><div class="checklist-desc">User ID, Record ID disabled or read-only in Edit/Update views.</div></div></div>
-        <div class="checklist-item"><div class="checklist-checkbox"><input type="checkbox" data-category="api"></div><div class="checklist-content"><div class="checklist-title">Single unified API used for both web and mobile</div><div class="checklist-desc">No separate endpoints for web and mobile doing the same thing.</div></div></div>
-        <div class="checklist-item"><div class="checklist-checkbox"><input type="checkbox" data-category="api"></div><div class="checklist-content"><div class="checklist-title">UI updates automatically after every CRUD operation</div><div class="checklist-desc">After create, update, delete - UI reflects new state. No manual refresh.</div></div></div>
-        <div class="checklist-item"><div class="checklist-checkbox"><input type="checkbox" data-category="api"></div><div class="checklist-content"><div class="checklist-title">Dependency checks performed before delete/update with warnings</div><div class="checklist-desc">Check if record referenced elsewhere. Show warning listing dependencies.</div></div></div>
-        <div class="checklist-item"><div class="checklist-checkbox"><input type="checkbox" data-category="api"></div><div class="checklist-content"><div class="checklist-title">Search tested for both partial and full-match with 500+ records</div><div class="checklist-desc">Performance verified with datasets of 500+ records.</div></div></div>
-        <div class="checklist-item"><div class="checklist-checkbox"><input type="checkbox" data-category="api"></div><div class="checklist-content"><div class="checklist-title">Dropdowns tested with 100+ and 500+ items with auto-populate</div><div class="checklist-desc">Edit/View pages correctly display pre-selected values with large datasets.</div></div></div>
-        <div class="checklist-item"><div class="checklist-checkbox"><input type="checkbox" data-category="api"></div><div class="checklist-content"><div class="checklist-title">Null and undefined values handled gracefully</div><div class="checklist-desc">API responses with null/undefined show sensible defaults, not crashes.</div></div></div>
-
-        <!-- Category 4: Testing -->
-        <div class="checklist-category">🧪 4. Testing</div>
-        <div class="checklist-item"><div class="checklist-checkbox"><input type="checkbox" data-category="test"></div><div class="checklist-content"><div class="checklist-title">Unit test cases documented and marked passed for every module</div><div class="checklist-desc">Written test case list created. Each case marked passed before task done.</div></div></div>
-        <div class="checklist-item"><div class="checklist-checkbox"><input type="checkbox" data-category="test"></div><div class="checklist-content"><div class="checklist-title">Edge cases tested (empty input, negative numbers, decimals, boundary values)</div><div class="checklist-desc">Test empty string, negative numbers, decimals, zero, very large numbers.</div></div></div>
-        <div class="checklist-item"><div class="checklist-checkbox"><input type="checkbox" data-category="test"></div><div class="checklist-content"><div class="checklist-title">All filter combinations tested, including no filter selected</div><div class="checklist-desc">Every possible combination of filters tested. Results valid.</div></div></div>
-        <div class="checklist-item"><div class="checklist-checkbox"><input type="checkbox" data-category="test"></div><div class="checklist-content"><div class="checklist-title">Input validation covers both client-side and server-side</div><div class="checklist-desc">Never rely on client-side validation alone. Both sides validated.</div></div></div>
-        <div class="checklist-item"><div class="checklist-checkbox"><input type="checkbox" data-category="test"></div><div class="checklist-content"><div class="checklist-title">Validation messages clear, specific, and actionable</div><div class="checklist-desc">No raw error codes. Tells user exactly what's wrong and how to fix.</div></div></div>
-        <div class="checklist-item"><div class="checklist-checkbox"><input type="checkbox" data-category="test"></div><div class="checklist-content"><div class="checklist-title">Timezone handling tested and standardized to UTC across system</div><div class="checklist-desc">All dates stored in UTC. Conversion tested across timezones.</div></div></div>
-        <div class="checklist-item"><div class="checklist-checkbox"><input type="checkbox" data-category="test"></div><div class="checklist-content"><div class="checklist-title">Build verification completed before QA handover</div><div class="checklist-desc">Unit testing, API testing, functional testing completed by developer.</div></div></div>
-        <div class="checklist-item"><div class="checklist-checkbox"><input type="checkbox" data-category="test"></div><div class="checklist-content"><div class="checklist-title">Production-like data used in testing environments</div><div class="checklist-desc">Production-like data volume created before testing.</div></div></div>
-
-        <!-- Category 5: Security -->
-        <div class="checklist-category">🔒 5. Security</div>
-        <div class="checklist-item"><div class="checklist-checkbox"><input type="checkbox" data-category="sec"></div><div class="checklist-content"><div class="checklist-title">Authentication tokens sent via secure headers, never in URL</div><div class="checklist-desc">Never expose tokens in URL. Always use headers.</div></div></div>
-        <div class="checklist-item"><div class="checklist-checkbox"><input type="checkbox" data-category="sec"></div><div class="checklist-content"><div class="checklist-title">File uploads validated using MIME type and magic bytes</div><div class="checklist-desc">Never trust file extension. Validate actual MIME type.</div></div></div>
-        <div class="checklist-item"><div class="checklist-checkbox"><input type="checkbox" data-category="sec"></div><div class="checklist-content"><div class="checklist-title">Debug console logs removed and blocked before production</div><div class="checklist-desc">No sensitive data logged. ESLint rules prevent accidental logging.</div></div></div>
-        <div class="checklist-item"><div class="checklist-checkbox"><input type="checkbox" data-category="sec"></div><div class="checklist-content"><div class="checklist-title">Rate limiting implemented on all API endpoints</div><div class="checklist-desc">Frontend doesn't trigger excessive retries. Backend enforces limits.</div></div></div>
-
-        <!-- Category 6: Performance & Code Quality -->
-        <div class="checklist-category">⚡ 6. Performance & Code Quality</div>
-        <div class="checklist-item"><div class="checklist-checkbox"><input type="checkbox" data-category="perf"></div><div class="checklist-content"><div class="checklist-title">Code follows agreed coding standards and naming conventions</div><div class="checklist-desc">Linting rules enforced. Naming consistent across all layers.</div></div></div>
-        <div class="checklist-item"><div class="checklist-checkbox"><input type="checkbox" data-category="perf"></div><div class="checklist-content"><div class="checklist-title">Query performance tested with large datasets (500+ records)</div><div class="checklist-desc">List and search features tested with 500+ records. Indexes added.</div></div></div>
-        <div class="checklist-item"><div class="checklist-checkbox"><input type="checkbox" data-category="perf"></div><div class="checklist-content"><div class="checklist-title">Audit logs maintained for all critical data changes</div><div class="checklist-desc">User, timestamp, and change details recorded for critical operations.</div></div></div>
-        <div class="checklist-item"><div class="checklist-checkbox"><input type="checkbox" data-category="perf"></div><div class="checklist-content"><div class="checklist-title">Concurrency control implemented for multi-user edits</div><div class="checklist-desc">Optimistic locking or version-based conflict detection in place.</div></div></div>
-        <div class="checklist-item"><div class="checklist-checkbox"><input type="checkbox" data-category="perf"></div><div class="checklist-content"><div class="checklist-title">No N+1 queries or DB calls in loops</div><div class="checklist-desc">Query optimization applied. Batch loading where appropriate.</div></div></div>
-
-        <!-- Category 7: Pagination -->
-        <div class="checklist-category">📄 7. Pagination Best Practices</div>
-        <div class="checklist-item"><div class="checklist-checkbox"><input type="checkbox" data-category="pagination"></div><div class="checklist-content"><div class="checklist-title">Filters and search linked to pagination - page resets to 1 on filter change</div><div class="checklist-desc">When user applies filter or search, page number reset to 1 before API call.</div></div></div>
-        <div class="checklist-item"><div class="checklist-checkbox"><input type="checkbox" data-category="pagination"></div><div class="checklist-content"><div class="checklist-title">Pagination state preserved on navigation (Back button)</div><div class="checklist-desc">Store pagination state in URL query parameters or session state.</div></div></div>
-
-        <!-- Category 8: Dropdowns -->
-        <div class="checklist-category">🔽 8. Dropdowns & Select Inputs</div>
-        <div class="checklist-item"><div class="checklist-checkbox"><input type="checkbox" data-category="dropdowns"></div><div class="checklist-content"><div class="checklist-title">Combo boxes implement server-side search for lists >50 items</div><div class="checklist-desc">Typed text sent to backend API as search parameter.</div></div></div>
-        <div class="checklist-item"><div class="checklist-checkbox"><input type="checkbox" data-category="dropdowns"></div><div class="checklist-content"><div class="checklist-title">Child dropdowns cleared when parent changes</div><div class="checklist-desc">Parent onChange triggers child value reset AND option list reload.</div></div></div>
-        <div class="checklist-item"><div class="checklist-checkbox"><input type="checkbox" data-category="dropdowns"></div><div class="checklist-content"><div class="checklist-title">Clear/unselect option provided for optional fields</div><div class="checklist-desc">Users not forced to select value if field not required.</div></div></div>
-
-        <!-- Category 9: Routing -->
-        <div class="checklist-category">🧭 9. Routing & Navigation Guards</div>
-        <div class="checklist-item"><div class="checklist-checkbox"><input type="checkbox" data-category="routing"></div><div class="checklist-content"><div class="checklist-title">Every authenticated route protected with guard</div><div class="checklist-desc">Redirect to login if not authenticated. Check in router, not inside component.</div></div></div>
-        <div class="checklist-item"><div class="checklist-checkbox"><input type="checkbox" data-category="routing"></div><div class="checklist-content"><div class="checklist-title">Unsaved-changes guard implemented</div><div class="checklist-desc">Confirmation dialog if user modified form and attempts to navigate away.</div></div></div>
-        <div class="checklist-item"><div class="checklist-checkbox"><input type="checkbox" data-category="routing"></div><div class="checklist-content"><div class="checklist-title">404 and catch-all routes handled explicitly</div><div class="checklist-desc">Friendly 404 page for any unmatched route.</div></div></div>
-
-        <!-- Category 10: Skeleton Screens -->
-        <div class="checklist-category">💀 10. Skeleton Screens & Loading States</div>
-        <div class="checklist-item"><div class="checklist-checkbox"><input type="checkbox" data-category="skeleton"></div><div class="checklist-content"><div class="checklist-title">Skeleton screen shown within 100ms of data request starting</div><div class="checklist-desc">Skeleton mirrors real content layout. Appears immediately.</div></div></div>
-        <div class="checklist-item"><div class="checklist-checkbox"><input type="checkbox" data-category="skeleton"></div><div class="checklist-content"><div class="checklist-title">Shimmer animation used for inline content (not spinners)</div><div class="checklist-desc">Left-to-right shimmer animation for cards, tables, lists.</div></div></div>
-
-        <!-- Category 11: Debouncing -->
-        <div class="checklist-category">⏱️ 11. Input Debouncing & Throttling</div>
-        <div class="checklist-item"><div class="checklist-checkbox"><input type="checkbox" data-category="debounce"></div><div class="checklist-content"><div class="checklist-title">Debounce used for search and filter inputs (300-400ms)</div><div class="checklist-desc">Fire only after user stops typing. Reset timer on each keystroke.</div></div></div>
-        <div class="checklist-item"><div class="checklist-checkbox"><input type="checkbox" data-category="debounce"></div><div class="checklist-content"><div class="checklist-title">Previous API request cancelled before sending new one (AbortController)</div><div class="checklist-desc">Prevents race conditions where stale response overrides fresh data.</div></div></div>
-
-        <!-- Category 12: Timezone -->
-        <div class="checklist-category">🌍 12. Timezone Handling</div>
-        <div class="checklist-item"><div class="checklist-checkbox"><input type="checkbox" data-category="timezone"></div><div class="checklist-content"><div class="checklist-title">All dates stored in UTC (decision made at project start)</div><div class="checklist-desc">Storage standard agreed. Followed by entire team.</div></div></div>
-        <div class="checklist-item"><div class="checklist-checkbox"><input type="checkbox" data-category="timezone"></div><div class="checklist-content"><div class="checklist-title">Frontend converts UTC to local time for display</div><div class="checklist-desc">User sees time in their own timezone, not UTC.</div></div></div>
-        <div class="checklist-item"><div class="checklist-checkbox"><input type="checkbox" data-category="timezone"></div><div class="checklist-content"><div class="checklist-title">Frontend converts local time to UTC before POST/PUT requests</div><div class="checklist-desc">User-selected local time converted to UTC before sending.</div></div></div>
-
-        <!-- Category 13: Team & Process -->
-        <div class="checklist-category">👥 13. Team & Process</div>
-        <div class="checklist-item"><div class="checklist-checkbox"><input type="checkbox" data-category="team"></div><div class="checklist-content"><div class="checklist-title">Cross-team logic review conducted after every significant change</div><div class="checklist-desc">Review with web, mobile, backend teams after significant logic change.</div></div></div>
-        <div class="checklist-item"><div class="checklist-checkbox"><input type="checkbox" data-category="team"></div><div class="checklist-content"><div class="checklist-title">Daily stand-up kept to maximum 15 minutes</div><div class="checklist-desc">Focus: what was done, what is planned, blockers only.</div></div></div>
-        <div class="checklist-item"><div class="checklist-checkbox"><input type="checkbox" data-category="team"></div><div class="checklist-content"><div class="checklist-title">Duplicate work prevented by announcing new components in daily sync</div><div class="checklist-desc">Check shared/common folder before building any component.</div></div></div>
-
-        <!-- Category 14: Post-Development -->
-        <div class="checklist-category">📦 14. Post-Development & Change Management</div>
-        <div class="checklist-item"><div class="checklist-checkbox"><input type="checkbox" data-category="postdev"></div><div class="checklist-content"><div class="checklist-title">Every Change Request tracked and fully documented</div><div class="checklist-desc">What changed, why, who approved, impact documented.</div></div></div>
-        <div class="checklist-item"><div class="checklist-checkbox"><input type="checkbox" data-category="postdev"></div><div class="checklist-content"><div class="checklist-title">Impact analysis performed and all affected modules re-tested after every fix/CR</div><div class="checklist-desc">Never assume change is isolated. Identify and re-test all affected modules.</div></div></div>
-        <div class="checklist-item"><div class="checklist-checkbox"><input type="checkbox" data-category="postdev"></div><div class="checklist-content"><div class="checklist-title">HLD and LLD documents updated to reflect actual implemented state</div><div class="checklist-desc">Design documents match actual system, not original plan.</div></div></div>
-
-        <!-- Category 15: Reusable Components -->
-        <div class="checklist-category">🧩 15. Reusable Components</div>
-        <div class="checklist-item"><div class="checklist-checkbox"><input type="checkbox" data-category="reusable"></div><div class="checklist-content"><div class="checklist-title">Shared components free of hardcoded context-specific styles</div><div class="checklist-desc">No fixed padding or heights. Expose className or style override props.</div></div></div>
-        <div class="checklist-item"><div class="checklist-checkbox"><input type="checkbox" data-category="reusable"></div><div class="checklist-content"><div class="checklist-title">Reusable components tested with empty, loading, and error states</div><div class="checklist-desc">Components handle empty data, loading spinner, error fallback.</div></div></div>
-        <div class="checklist-item"><div class="checklist-checkbox"><input type="checkbox" data-category="reusable"></div><div class="checklist-content"><div class="checklist-title">Unused/dead code reviewed and removed after feature changes</div><div class="checklist-desc">Code that is no longer called removed. No dead code accumulation.</div></div></div>
-
-        <!-- Category 16: State Management -->
-        <div class="checklist-category">📝 16. State & Form Management</div>
-        <div class="checklist-item"><div class="checklist-checkbox"><input type="checkbox" data-category="state"></div><div class="checklist-content"><div class="checklist-title">Forms and modals fully reset state on open and after submit</div><div class="checklist-desc">Unified handleClose function clears all form state. Cancel, Submit, Esc keys tested.</div></div></div>
-        <div class="checklist-item"><div class="checklist-checkbox"><input type="checkbox" data-category="state"></div><div class="checklist-content"><div class="checklist-title">Table state (filters, pagination, search) preserved on navigation back</div><div class="checklist-desc">URL query parameters or session storage used. State restored on Back button.</div></div></div>
-        <div class="checklist-item"><div class="checklist-checkbox"><input type="checkbox" data-category="state"></div><div class="checklist-content"><div class="checklist-title">App handles null, undefined, and deleted data without crashing</div><div class="checklist-desc">Every component handles null, undefined, empty arrays gracefully.</div></div></div>
-
-        <!-- Category 17: Responsive Design -->
-        <div class="checklist-category">📱 17. Responsive Design & UI Consistency</div>
-        <div class="checklist-item"><div class="checklist-checkbox"><input type="checkbox" data-category="responsive"></div><div class="checklist-content"><div class="checklist-title">Design system variables used in every component (no hardcoded values)</div><div class="checklist-desc">Colors, fonts, spacing from design system. No hardcoded values.</div></div></div>
-        <div class="checklist-item"><div class="checklist-checkbox"><input type="checkbox" data-category="responsive"></div><div class="checklist-content"><div class="checklist-title">Text wrap, truncation, and tooltip rules defined globally</div><div class="checklist-desc">Table cells: truncate ellipsis + tooltip. Card titles: 2 lines max.</div></div></div>
-        <div class="checklist-item"><div class="checklist-checkbox"><input type="checkbox" data-category="responsive"></div><div class="checklist-content"><div class="checklist-title">All text labels, button labels, and messages standardized</div><div class="checklist-desc">Sentence case for labels/headings. Title case for buttons.</div></div></div>
-        <div class="checklist-item"><div class="checklist-checkbox"><input type="checkbox" data-category="responsive"></div><div class="checklist-content"><div class="checklist-title">Responsive testing completed on all breakpoints</div><div class="checklist-desc">Desktop, laptop, tablet, mobile tested.</div></div></div>
-    </div>
+ 
 
     <!-- ETVX TEMPLATE -->
     <div class="card" id="etvx-template">
-        <h2>22. 📋 ETVX Template (Entity - Transaction - Validation - eXception)</h2>
+        <h2>21. 📋 ETVX Template (Entity - Transaction - Validation - eXception)</h2>
         <div class="template-container">
             <div class="template-title">ETVX Template</div>
             <table class="etvx-table">
@@ -1690,7 +1975,7 @@
 
     <!-- TEST CASES & TRACEABILITY MATRIX -->
     <div class="card" id="testcases-template">
-        <h2>23. 🧪 Test Cases & Traceability Matrix Template</h2>
+        <h2>22. 🧪 Test Cases & Traceability Matrix Template</h2>
         <div class="template-container">
             <div class="template-title">Test Cases Template</div>
             <table class="data-table">
@@ -1714,7 +1999,7 @@
 
     <!-- API SPECIFICATION -->
     <div class="card" id="api-spec-template">
-        <h2>24. 🔌 API Specification Template</h2>
+        <h2>23. 🔌 API Specification Template</h2>
         <div class="template-container">
             <div class="template-title">API Specification Template</div>
             <div class="code-block">
@@ -1744,7 +2029,7 @@ Response 401:
 
     <!-- TEMPLATES REPOSITORY -->
     <div class="card" id="templates-repo">
-        <h2>25. Templates Repository</h2>
+        <h2>24. Templates Repository</h2>
         <p><strong>Enterprise Template Repository:</strong> <code>/sdlc-templates</code></p>
         <table class="data-table">
             <thead><tr><th>Template</th><th>Download URL</th></tr></thead>
@@ -1766,8 +2051,8 @@ Response 401:
 
     <!-- DOCKER & KUBERNETES -->
     <div class="card" id="docker-k8s">
-        <h2>26. 🐳 Docker & Kubernetes Deployment Best Practices</h2>
-        <h3>26.1 Docker Best Practices</h3>
+        <h2>25. 🐳 Docker & Kubernetes Deployment Best Practices</h2>
+        <h3>25.1 Docker Best Practices</h3>
         <div class="template-container">
             <div class="template-title">🐳 Dockerfile Best Practices</div>
             <div class="code-block">
